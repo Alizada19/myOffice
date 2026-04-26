@@ -24,7 +24,7 @@ class Attendance extends BaseController
 	public function index()
     {		
 			
-			$data['a']='a';
+			$data[/]=/;
 			$hdata['title']='Attendance Dashboard';
 			echo view('attendance/header', $hdata);
 			echo view('attendance/dashboard', $data);
@@ -145,7 +145,7 @@ class Attendance extends BaseController
 				$this->upload($rid, $name);
 				$this->upload2($rid, $name);
 				
-				return redirect()->to(base_url('codeigniter/public/attendance/viewemp/'.$rid.'/1'.'')); exit;
+				return redirect()->to(base_url('attendance/viewemp/'.$rid.'/1/')); exit;
 			}
 			else
 			{
@@ -282,8 +282,8 @@ class Attendance extends BaseController
 		 //Get Status
 		 $status='';
 		 $astatus = array(
-				'1'=>'Active',
-				'2'=>'Deactive',
+				/=>'Active',
+				/=>'Deactive',
 				 ); 
 		foreach($astatus AS $key=>$value)
 		 {
@@ -317,14 +317,14 @@ class Attendance extends BaseController
 		//off day
 		 $db = \Config\Database::connect();
 		 $nationality = array(
-			'1' =>'Monday',
-			'2' =>'Tuesday',
-			'3' =>'Wednesday',
-			'4' =>'Thursday',
-			'5' =>'Friday',
-			'6' =>'Saturday',
-			'7' =>'Sunday',
-			'8' =>'None'
+			/ =>'Monday',
+			/ =>'Tuesday',
+			/ =>'Wednesday',
+			/ =>'Thursday',
+			/ =>'Friday',
+			/ =>'Saturday',
+			/ =>'Sunday',
+			/ =>'None'
 		 );
 		 $offdaystr='';  
 		 foreach($nationality AS $key=>$value)
@@ -416,7 +416,7 @@ class Attendance extends BaseController
 				//upload profile pic
 				$this->uploadEdit($rid, $name);
 				$this->uploadEditID($rid, $name);
-				return redirect()->to(base_url('codeigniter/public/attendance/viewemp/'.$rid.'/1'.'')); exit;
+				return redirect()->to(base_url('attendance/viewemp/'.$rid.'/1/')); exit;
 			}
 			else
 			{
@@ -434,7 +434,7 @@ class Attendance extends BaseController
 			$allEmps='';
 			foreach($employees AS $emp)
 			{
-					$allEmps.='<option value="'.$emp->Id.'">'.$emp->name.' '.$emp->lname.'</option>';	
+					$allEmps.='<option value="'.$emp->Id.'">'.$emp->name./.$emp->lname.'</option>';
 			}
 			$data['allEmps']=$allEmps;
 			//Locations
@@ -489,7 +489,7 @@ class Attendance extends BaseController
 		$allEmps='';
 		foreach($employees AS $emp)
 		{
-				$allEmps.='<option value="'.$emp->Id.'">'.$emp->name.' '.$emp->lname.'</option>';	
+				$allEmps.='<option value="'.$emp->Id.'">'.$emp->name./.$emp->lname.'</option>';
 		}
 		
 		
@@ -585,7 +585,7 @@ class Attendance extends BaseController
 				'userid'=>$userid,
 				'username'=>$username,
 				"saveDate" => date('Y-m-d H:i:s'),
-				'ot' =>$oth.':'.$otm,
+				'ot' =>$oth./.$otm,
 				'otremark' =>$otremark
 			  );
 		}
@@ -696,7 +696,7 @@ class Attendance extends BaseController
 					];
 					$current_index++; // Move to the next record
 				} 
-				else if($start_date->format('l') === $empOff AND $offcount <= $aoffday)
+				else if($start_date->format(/) === $empOff AND $offcount <= $aoffday)
 				{
 					// Add a placeholder for missing date
 					$all_dates[] = [
@@ -749,7 +749,7 @@ class Attendance extends BaseController
 				//Get Week name from the date
 				$rdate = date_format(date_create($row['date']), 'd-m-Y');
 				$tempDate = new \DateTime($rdate);
-				$day = $tempDate->format('l'); 
+				$day = $tempDate->format(/);
 				
 				if(!isset($row['offtype']))
 				{	
@@ -788,7 +788,7 @@ class Attendance extends BaseController
 							
 							$osHours = floor($overtime / 60); 
 							$osMinutes = trim($overtime) % 60;  
-							//$rot = '+ '.$osHours.':'.$osMinutes;
+							//$rot = '+ '.$osHours./.$osMinutes;
 						}
 						else
 						{
@@ -804,7 +804,7 @@ class Attendance extends BaseController
 						{
 							$usHours = floor($undertime / 60);
 							$usMinutes = trim($undertime) % 60;
-							$rut = '- '.$usHours.':'.$usMinutes;
+							$rut = '- '.$usHours./.$usMinutes;
 						}
 						else
 						{
@@ -855,7 +855,7 @@ class Attendance extends BaseController
 					//Sum the OT
 					if(isset($row['ot']))
 					{
-						list($hours, $minutes) = explode(':', $row['ot']);
+						list($hours, $minutes) = explode(/, $row['ot']);
 						$totalMinutes += ($hours * 60) + $minutes;
 					}
 
@@ -865,8 +865,8 @@ class Attendance extends BaseController
 				{
 					$mainStr.="<tr>
 								<td>{$row['date']}</td>
-								<td colspan='1'>$day</td>  
-								<td colspan='8'>off day</td>  
+								<td colspan=/>$day</td>
+								<td colspan=/>off day</td>
 							</tr>";
 				}
 				else if(isset($row['offtype']) AND $row['offtype']=='Upsent')
@@ -874,7 +874,7 @@ class Attendance extends BaseController
 					$mainStr.="<tr>
 								<td>{$row['date']}</td>
 								<td>$day</td>
-								<td colspan='8'>Absent</td>  
+								<td colspan=/>Absent</td>
 							</tr>";
 				}	
 				
@@ -887,14 +887,14 @@ class Attendance extends BaseController
 				$mot = $total_overtime - $total_undertime;
 				$overtime_hours = floor($mot / 60);
 				$overtime_minutes = trim($mot) % 60;
-				$allOverTime = '+ '.$overtime_hours.':'.$overtime_minutes;
+				$allOverTime = '+ '.$overtime_hours./.$overtime_minutes;
 			}*/
 			//if($total_overtime<$total_undertime)
 			//{ 
 				$mut = $total_undertime;//-$total_overtime; 
 				$undertime_hours = floor($mut / 60);
 				$undertime_minutes = trim($mut) % 60;
-				$allunderTime = '- '.$undertime_hours.':'.$undertime_minutes;
+				$allunderTime = '- '.$undertime_hours./.$undertime_minutes;
 				
 			//}	
 			//Overtime final
@@ -906,7 +906,7 @@ class Attendance extends BaseController
 			// Convert to minutes
 			list($h1, $m1) =  explode(":", $allunderTime);//array_map('intval', explode(":", $allunderTime));
 			list($h2, $m2) = explode(":", $totalTime);
-			$h1 = str_replace(' ', '', $h1); // Remove spaces
+			$h1 = str_replace(/, '', $h1); // Remove spaces
 			$total_minutes1 = (abs((int)$h1 * 60)) + $m1;
 			//echo $total_minutes1; exit;
 			$total_minutes2 = ($h2 * 60) + $m2;
@@ -925,7 +925,7 @@ class Attendance extends BaseController
 			//echo $finalTime; exit;
 
 			$mainStr.="<tr>
-								<td colspan='6'>Total</td>  
+								<td colspan=/>Total</td>
 								<td>	
 									 $allunderTime 
 								</td>
@@ -944,7 +944,7 @@ class Attendance extends BaseController
 			
 			//Summary calculations
 			//echo "<pre />"; print_r($empRecord); exit;
-			$empRecord->fullName=$empRecord->name.' '.$empRecord->lname;
+			$empRecord->fullName=$empRecord->name./.$empRecord->lname;
 			$empRecord->nat2 = $this->shortNat($empRecord->nat);
 			$empRecord->bname = getbname($empRecord->bname);
 			$empRecord->perday = $this->perday($empRecord->bsalary, $empRecord->wdays);
@@ -990,7 +990,7 @@ class Attendance extends BaseController
 		$allEmps='';
 		foreach($employees AS $emp)
 		{
-				$allEmps.='<option value="'.$emp->Id.'">'.$emp->name.' '.$emp->lname.'</option>';	
+				$allEmps.='<option value="'.$emp->Id.'">'.$emp->name./.$emp->lname.'</option>';
 		}
 		$data['employees']=$allEmps;
 		$hdata['title']='Search Layout';
@@ -1057,7 +1057,7 @@ class Attendance extends BaseController
 		$update = $this->AttendanceModel->updatePunch($data, $rid);
 		if($update==1)
 		{
-			return redirect()->to(base_url('codeigniter/public/attendance/viewPunch/'.$rid.'')); exit;
+			return redirect()->to(base_url('attendance/viewPunch/'.$rid.'')); exit;
 		}
 		else
 		{
@@ -1103,14 +1103,14 @@ class Attendance extends BaseController
 			$file = $this->request->getFile('image');
 			$extension = $file->getExtension();	
 			if ($file->isValid() && !$file->hasMoved()) {
-				$newName = $empId.'-'.$name.'-1'.'.'.$extension; 
+				$newName = $empId./.$name.'-1/.'.$extension;
 				$file->move(FCPATH . 'uploads/profiles/', $newName);
 				
 				// Save the image path to the database (optional)
 				$imageModel = new \App\Models\ImageModel();
 				$imageModel->save([
 					'empId' => $empId,
-					'etype' => '1',
+					'etype' => /,
 					'image_path' => 'uploads/profiles/' . $newName,
 				]);
 
@@ -1145,14 +1145,14 @@ class Attendance extends BaseController
 			$file = $this->request->getFile('imageid');
 			$extension = $file->getExtension();	
 			if ($file->isValid() && !$file->hasMoved()) {
-				$newName = $empId.'-'.$name.'-2'.'.'.$extension; 
+				$newName = $empId./.$name.'-2/.'.$extension;
 				$file->move(FCPATH . 'uploads/ids/', $newName);
 				
 				// Save the image path to the database (optional)
 				$imageModel = new \App\Models\ImageModel();
 				$imageModel->save([
 					'empId' => $empId,
-					'etype' => '2',
+					'etype' => /,
 					'image_path' => 'uploads/ids/' . $newName,
 				]);
 
@@ -1214,7 +1214,7 @@ class Attendance extends BaseController
 					}
 				}
 				// Generate a new file name and move the file
-				$newName = $empId.'-'.$name.'-1'.'.'.$extension; 
+				$newName = $empId./.$name.'-1/.'.$extension;
 				$file->move(FCPATH . 'uploads/profiles/', $newName);
 				
 			    
@@ -1222,7 +1222,7 @@ class Attendance extends BaseController
 
 				// Fetch the record with two conditions
 				$record = $imageModel->where('empId', $empId)
-						 ->where('etype', '1')
+						 ->where('etype', /)
 						 ->first(); //echo "<pre />"; print_r($record); exit;
 				if ($record) {
 							// Update the image path
@@ -1233,7 +1233,7 @@ class Attendance extends BaseController
 							// insert
 							$data=array(
 								'empId' => $empId,
-								'etype' => '1',
+								'etype' => /,
 								'image_path' => 'uploads/profiles/' . $newName
 							
 							);
@@ -1281,7 +1281,7 @@ class Attendance extends BaseController
 					}
 				}
 				// Generate a new file name and move the file
-				$newName = $empId.'-'.$name.'-2'.'.'.$extension; 
+				$newName = $empId./.$name.'-2/.'.$extension;
 				$file->move(FCPATH . 'uploads/ids/', $newName);
 				
 			
@@ -1289,7 +1289,7 @@ class Attendance extends BaseController
 
 				// Fetch the record with two conditions
 				$record = $imageModel->where('empId', $empId)
-						 ->where('etype', '2')
+						 ->where('etype', /)
 						 ->first(); //echo "<pre />"; print_r($record); exit;
 				if ($record) {
 							// Update the image path
@@ -1300,7 +1300,7 @@ class Attendance extends BaseController
 							// insert
 							$data=array(
 								'empId' => $empId,
-								'etype' => '2',
+								'etype' => /,
 								'image_path' => 'uploads/ids/' . $newName
 							
 							);
@@ -1364,7 +1364,7 @@ class Attendance extends BaseController
 		$allEmps='';
 		foreach($employees AS $emp)
 		{
-				$allEmps.='<option value="'.$emp->Id.'">'.$emp->name.' '.$emp->lname.'</option>';	
+				$allEmps.='<option value="'.$emp->Id.'">'.$emp->name./.$emp->lname.'</option>';
 		}
 		$data['employees']=$allEmps;
 		$hdata['title']='Report Layout';
@@ -1422,7 +1422,7 @@ class Attendance extends BaseController
 					];
 					$current_index++; // Move to the next record
 				} 
-				else if($start_date->format('l') === $empOff)
+				else if($start_date->format(/) === $empOff)
 				{
 					// Add a placeholder for missing date
 					$all_dates[] = [
@@ -1473,7 +1473,7 @@ class Attendance extends BaseController
 			$allEmps.='<option value="">Select Employees</option>';
 			foreach($employees AS $emp)
 			{	
-					$allEmps.='<option value="'.$emp->Id.'">'.$emp->name.' '.$emp->lname.'</option>';	
+					$allEmps.='<option value="'.$emp->Id.'">'.$emp->name./.$emp->lname.'</option>';
 			}
 		}
 		else
@@ -1498,7 +1498,7 @@ class Attendance extends BaseController
 			$allEmps.='<option value="">Select Employees</option>';
 			foreach($employees AS $emp)
 			{	
-					$allEmps.='<option value="'.$emp->Id.'">'.$emp->name.' '.$emp->lname.'</option>';	
+					$allEmps.='<option value="'.$emp->Id.'">'.$emp->name./.$emp->lname.'</option>';
 			}
 		}
 		else
@@ -1573,7 +1573,7 @@ class Attendance extends BaseController
 					];
 					$current_index++; // Move to the next record
 				} 
-				else if($start_date->format('l') === $empOff AND $offcount <= $aoffday)
+				else if($start_date->format(/) === $empOff AND $offcount <= $aoffday)
 				{
 					// Add a placeholder for missing date
 					$all_dates[] = [
@@ -1661,7 +1661,7 @@ class Attendance extends BaseController
 							
 							$osHours = floor($overtime / 60); 
 							$osMinutes = trim($overtime) % 60;  
-							$rot = '+ '.$osHours.':'.$osMinutes;
+							$rot = '+ '.$osHours./.$osMinutes;
 						}
 						else
 						{
@@ -1677,7 +1677,7 @@ class Attendance extends BaseController
 						{
 							$usHours = floor($undertime / 60);
 							$usMinutes = trim($undertime) % 60;
-							$rut = '- '.$usHours.':'.$usMinutes;
+							$rut = '- '.$usHours./.$usMinutes;
 						}
 						else
 						{
@@ -1722,14 +1722,14 @@ class Attendance extends BaseController
 				{
 					$mainStr.="<tr>
 								<td>{$row['date']}</td>
-								<td colspan='5'>off day</td>  
+								<td colspan=/>off day</td>
 							</tr>";
 				}
 				else if(isset($row['offtype']) AND $row['offtype']=='Upsent')
 				{
 					$mainStr.="<tr>
 								<td>{$row['date']}</td>
-								<td colspan='5'>Absent</td>  
+								<td colspan=/>Absent</td>
 							</tr>";
 				}	
 					
@@ -1741,18 +1741,18 @@ class Attendance extends BaseController
 				$mot = $total_overtime - $total_undertime;
 				$overtime_hours = floor($mot / 60);
 				$overtime_minutes = trim($mot) % 60;
-				$allOverTime = '+ '.$overtime_hours.':'.$overtime_minutes;
+				$allOverTime = '+ '.$overtime_hours./.$overtime_minutes;
 			}
 			if($total_overtime<$total_undertime)
 			{ 
 				$mut = $total_undertime-$total_overtime; 
 				$undertime_hours = floor($mut / 60);
 				$undertime_minutes = trim($mut) % 60;
-				$allunderTime = '- '.$undertime_hours.':'.$undertime_minutes;
+				$allunderTime = '- '.$undertime_hours./.$undertime_minutes;
 				
 			}	
 			$mainStr.="<tr>
-								<td colspan='5'>Total</td>  
+								<td colspan=/>Total</td>
 								<td>	
 									 $allunderTime $allOverTime
 								</td>
@@ -1764,7 +1764,7 @@ class Attendance extends BaseController
 			
 			//Summary calculations
 			//echo "<pre />"; print_r($empRecord); exit;
-			$empRecord->fullName=$empRecord->name.' '.$empRecord->lname;
+			$empRecord->fullName=$empRecord->name./.$empRecord->lname;
 			$empRecord->nat2 = $this->shortNat($empRecord->nat);
 			$empRecord->bname = getbname($empRecord->bname);
 			$empRecord->perday = $this->perday($empRecord->bsalary, $empRecord->wdays);
@@ -1795,11 +1795,11 @@ class Attendance extends BaseController
 	{
 		if($id==1)
 		{
-			return 'L';
+			return /;
 		}
 		else
 		{
-			return 'F';
+			return /;
 		}		
 	}	
 	
@@ -1935,7 +1935,7 @@ class Attendance extends BaseController
 			$formatted_date = $start_date->format('Y-m-d');
 			
 			// Check if the current date exists in records
-			if (isset($empAtt[$current_index]) && $empAtt[$current_index]['pdate'] == $formatted_date && $start_date->format('l') == $empOff AND $workedDays <$aoffday) { 
+			if (isset($empAtt[$current_index]) && $empAtt[$current_index]['pdate'] == $formatted_date && $start_date->format(/) == $empOff AND $workedDays <$aoffday) {
 				// Add the existing record
 				$workedDays++;
 				
@@ -1952,7 +1952,7 @@ class Attendance extends BaseController
 	public function leaveList()
     {		
 			
-			$data['a']='a';
+			$data[/]=/;
 			$hdata['title']='Leave List';
 			echo view('attendance/header', $hdata);
 			echo view('attendance/leave/list', $data);

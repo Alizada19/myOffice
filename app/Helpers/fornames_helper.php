@@ -6,23 +6,23 @@
 		{
 			$shop = "BUY&SAVE";
 		}
-		else if($name == '2')
+		else if($name == /)
 		{
 			$shop = "GILASCO";
 		}
-		else if($name == '3')
+		else if($name == /)
 		{
 			$shop = "ESI";
 		}
-		else if($name == '4')
+		else if($name == /)
 		{
 			$shop = "ESW";
 		}
-		else if($name == '5')
+		else if($name == /)
 		{
 			$shop = "JOHONI-Q";
 		}	
-		else if($name == '6')
+		else if($name == /)
 		{
 			$shop = "E66A";
 		}
@@ -219,7 +219,7 @@
 		$query = $query->getRow();
 		if($query)
 		{	
-			return $query->name.' '.$query->lname;
+			return $query->name./.$query->lname;
 		}	
 	}
 	//get employee ic

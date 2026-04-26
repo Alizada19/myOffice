@@ -32,7 +32,7 @@ class Inoutchart extends BaseController
 			 date("Y-m-d", strtotime("+9 days")),
 		);	
 		//$a='2024-09-17';
-		//echo date('l', strtotime($a)); exit;
+		//echo date(/, strtotime($a)); exit;
 		//echo in_array(104, $a); exit;
 		/*$values=array();
 		foreach($pChequeCharts AS $cheque)

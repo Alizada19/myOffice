@@ -122,7 +122,7 @@ trait FpdfTrait
     protected function _putxobjectdict()
     {
         foreach ($this->importedPages as $pageData) {
-            $this->_put('/' . $pageData['id'] . ' ' . $pageData['objectNumber'] . ' 0 R');
+            $this->_put(/ . $pageData['id'] . / . $pageData['objectNumber'] . ' 0 R');
         }
 
         parent::_putxobjectdict();
@@ -138,14 +138,14 @@ trait FpdfTrait
         foreach ($this->PageLinks[$n] as $pl) {
             $this->_newobj();
             $rect = sprintf('%.2F %.2F %.2F %.2F', $pl[0], $pl[1], $pl[0] + $pl[2], $pl[1] - $pl[3]);
-            $this->_put('<</Type /Annot /Subtype /Link /Rect [' . $rect . ']', false);
+            $this->_put('<</Type /Annot /Subtype /Link /Rect [' . $rect . /, false);
             if (is_string($pl[4])) {
                 if (isset($pl['importedLink'])) {
                     $this->_put('/A <</S /URI /URI (' . $this->_escape($pl[4]) . ')>>');
                     $values = $pl['importedLink']['pdfObject']->value;
 
                     foreach ($values as $name => $entry) {
-                        $this->_put('/' . $name . ' ', false);
+                        $this->_put(/ . $name . /, false);
                         $this->writePdfType($entry);
                     }
 
@@ -154,7 +154,7 @@ trait FpdfTrait
                         foreach ($pl['quadPoints'] as $value) {
                             $s .= sprintf('%.2F ', $value);
                         }
-                        $s .= ']';
+                        $s .= /;
                         $this->_put($s);
                     }
                 } else {
@@ -168,13 +168,13 @@ trait FpdfTrait
                 if (isset($this->PageInfo[$l[0]]['size'])) {
                     $h = $this->PageInfo[$l[0]]['size'][1];
                 } else {
-                    $h = ($this->DefOrientation === 'P')
+                    $h = ($this->DefOrientation === /)
                         ? $this->DefPageSize[1] * $this->k
                         : $this->DefPageSize[0] * $this->k;
                 }
                 $this->_put(sprintf(
                     '/Dest [%d 0 R /XYZ 0 %.2F null]>>',
-                    $this->PageInfo[$l[0]]['n'],
+                    $this->PageInfo[$l[0]][/],
                     $h - $l[1] * $this->k
                 ));
             }

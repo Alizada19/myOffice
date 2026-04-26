@@ -13,7 +13,7 @@ class ExcelplanModel extends Model
 	//Get records of edens
 	public function getGlcCash($table, $sdate, $edate)
 	{
-			$query = $this->db->query("SELECT pdate, SUM(amount) AS amount FROM $table WHERE ptype IN('1','3') AND pdate BETWEEN '$sdate' AND '$edate' GROUP BY pdate ORDER BY pdate");
+			$query = $this->db->query("SELECT pdate, SUM(amount) AS amount FROM $table WHERE ptype IN(/,/) AND pdate BETWEEN '$sdate' AND '$edate' GROUP BY pdate ORDER BY pdate");
 			$res = $query->getResultArray(); 
 			return $res;
 	}

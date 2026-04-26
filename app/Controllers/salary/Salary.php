@@ -25,7 +25,7 @@ class Salary extends BaseController
 	public function index()
     {		
 			
-			$data['a']='a';
+			$data[/]=/;
 			$hdata['title']='Attendance Dashboard';
 			echo view('attendance/header', $hdata);
 			echo view('attendance/dashboard', $data);
@@ -66,7 +66,7 @@ class Salary extends BaseController
 	public function getName($empId)
 	{
 		$empDetails = $this->SalaryModel->edetails($empId);
-		return $empDetails->name.' '.$empDetails->lname;
+		return $empDetails->name./.$empDetails->lname;
 	}
 	//Save user details for salary
 	public function save()
@@ -186,7 +186,7 @@ class Salary extends BaseController
 			$rid = $this->SalaryModel->saveRecord($data, 'salary');   
 			if($rid)
 			{
-				return redirect()->to(base_url('codeigniter/public/salary/view/'.$rid.'/1'.'')); exit;
+				return redirect()->to(base_url('salary/view/'.$rid.'/1/')); exit;
 			}
 			else
 			{
@@ -353,7 +353,7 @@ class Salary extends BaseController
 		 $update = $this->SalaryModel->updateRecord($data, $rid, 'salary');   
 		 if($update == 1)
 		 {
-			return redirect()->to(base_url('codeigniter/public/salary/view/'.$rid.'/1'.'')); exit;
+			return redirect()->to(base_url('salary/view/'.$rid.'/1/')); exit;
 		 }
 		 else
 		 {
@@ -378,7 +378,7 @@ class Salary extends BaseController
 		$allEmps='';
 		foreach($employees AS $emp)
 		{
-				$allEmps.='<option value="'.$emp->Id.'">'.$emp->name.' '.$emp->lname.'</option>';	
+				$allEmps.='<option value="'.$emp->Id.'">'.$emp->name./.$emp->lname.'</option>';
 		}
 		$data['employees']=$allEmps;
 		$hdata['title']='Salary Layout';
@@ -401,7 +401,7 @@ class Salary extends BaseController
 		//echo "<pre />"; print_r($employees); exit;
 		foreach($employees AS &$row)
 		{
-			$row['fullName'] = $row['name'].' '.$row['lname']; 
+			$row['fullName'] = $row['name']./.$row['lname'];
 			$row['nat'] = $this->shortNat($row['nat']); 
 			$row['bname'] = getbname($row['bname']); 
 			$row['perday'] = $this->perday($row['bsalary'], $row['wdays']); 
@@ -451,11 +451,11 @@ class Salary extends BaseController
 	{
 		if($id==1)
 		{
-			return 'L';
+			return /;
 		}
 		else
 		{
-			return 'F';
+			return /;
 		}		
 	}
 
@@ -647,20 +647,20 @@ class Salary extends BaseController
 			$j=1;
 			foreach($allSalary AS $row)
 			{
-				$activeWorksheet->setCellValue('A'.$i, $j);
-				$activeWorksheet->setCellValue('B'.$i, getEmp($row->empId));
-				$activeWorksheet->setCellValue('C'.$i, getNat2($row->nat));
-				$activeWorksheet->setCellValue('D'.$i, getbname($row->bname));
-				$activeWorksheet->setCellValue('E'.$i, $row->accno);
-				$activeWorksheet->setCellValue('F'.$i, $row->bsalary);
-				$activeWorksheet->getStyle('F' .$i)
+				$activeWorksheet->setCellValue(/.$i, $j);
+				$activeWorksheet->setCellValue(/.$i, getEmp($row->empId));
+				$activeWorksheet->setCellValue(/.$i, getNat2($row->nat));
+				$activeWorksheet->setCellValue(/.$i, getbname($row->bname));
+				$activeWorksheet->setCellValue(/.$i, $row->accno);
+				$activeWorksheet->setCellValue(/.$i, $row->bsalary);
+				$activeWorksheet->getStyle(/ .$i)
 								->getNumberFormat()
 								->setFormatCode('"RM "#,##0.00');
-				$activeWorksheet->setCellValue('G'.$i, $row->wdays);
-				//$activeWorksheet->setCellValue('H' . $i, '=F' . $i . '/G' . $i);
-				$activeWorksheet->setCellValue('H' . $i, '=IF(G'. $i . '=0, "Error", ROUND(F' . $i . '/G' . $i . ', 2))');
-				$activeWorksheet->setCellValue('I'.$i, $row->wh);
-				$activeWorksheet->setCellValue('J' . $i, '=IF(G'. $i . '=0, "Error", ROUND(H' . $i . '/I' . $i . ', 2))');
+				$activeWorksheet->setCellValue(/.$i, $row->wdays);
+				//$activeWorksheet->setCellValue(/ . $i, '=F' . $i . '/G' . $i);
+				$activeWorksheet->setCellValue(/ . $i, '=IF(G'. $i . '=0, "Error", ROUND(F' . $i . '/G' . $i . ', 2))');
+				$activeWorksheet->setCellValue(/.$i, $row->wh);
+				$activeWorksheet->setCellValue(/ . $i, '=IF(G'. $i . '=0, "Error", ROUND(H' . $i . '/I' . $i . ', 2))');
 				
 
 				$otHours=0;
@@ -673,41 +673,41 @@ class Salary extends BaseController
 				{
 					$otHours = $row->otHours;
 				}
-				$activeWorksheet->setCellValue('K'.$i, $otHours);
-				$activeWorksheet->setCellValue('L'.$i, 1.5);
-				$activeWorksheet->setCellValue('M' . $i, '=ROUND(K'.$i.'*J'.$i.'*L'.$i.', 2)');
-				$activeWorksheet->setCellValue('N'.$i, $row->wod);
-				$activeWorksheet->setCellValue('O' . $i, '=ROUND(N'.$i.'*H'.$i.', 2)');
-				$activeWorksheet->setCellValue('P'.$i, $row->ph);
-				$activeWorksheet->setCellValue('Q' . $i, '=ROUND(P'.$i.'*H'.$i.', 2)');
-				$activeWorksheet->setCellValue('R'.$i, $row->claims);
-				$activeWorksheet->getStyle('R' .$i)
+				$activeWorksheet->setCellValue(/.$i, $otHours);
+				$activeWorksheet->setCellValue(/.$i, 1.5);
+				$activeWorksheet->setCellValue(/ . $i, '=ROUND(K'.$i.'*J'.$i.'*L'.$i.', 2)');
+				$activeWorksheet->setCellValue(/.$i, $row->wod);
+				$activeWorksheet->setCellValue(/ . $i, '=ROUND(N'.$i.'*H'.$i.', 2)');
+				$activeWorksheet->setCellValue(/.$i, $row->ph);
+				$activeWorksheet->setCellValue(/ . $i, '=ROUND(P'.$i.'*H'.$i.', 2)');
+				$activeWorksheet->setCellValue(/.$i, $row->claims);
+				$activeWorksheet->getStyle(/ .$i)
 								->getNumberFormat()
 								->setFormatCode('"RM "#,##0.00');
-				$activeWorksheet->setCellValue('S' . $i, '=R'.$i.'+Q'.$i.'+O'.$i.'+M'.$i.'+F'.$i);		
-				$activeWorksheet->getStyle('S' .$i)				
+				$activeWorksheet->setCellValue(/ . $i, '=R'.$i.'+Q'.$i.'+O'.$i.'+M'.$i.'+F'.$i);
+				$activeWorksheet->getStyle(/ .$i)
 								->getNumberFormat()
 								->setFormatCode('"RM "#,##0.00');
-				$activeWorksheet->setCellValue('T'.$i, $row->epf);
-				$activeWorksheet->getStyle('T' .$i)				
+				$activeWorksheet->setCellValue(/.$i, $row->epf);
+				$activeWorksheet->getStyle(/ .$i)
 								->getNumberFormat()
 								->setFormatCode('"RM "#,##0.00');
-				$activeWorksheet->setCellValue('U'.$i, $row->advance);
-				$activeWorksheet->getStyle('U' .$i)				
+				$activeWorksheet->setCellValue(/.$i, $row->advance);
+				$activeWorksheet->getStyle(/ .$i)
 								->getNumberFormat()
 								->setFormatCode('"RM "#,##0.00');				
-				$activeWorksheet->setCellValue('V'.$i, $row->abd);
-				$activeWorksheet->setCellValue('W' . $i, '=V'.$i.'*H'.$i);
-				$activeWorksheet->getStyle('W' .$i)				
+				$activeWorksheet->setCellValue(/.$i, $row->abd);
+				$activeWorksheet->setCellValue(/ . $i, '=V'.$i.'*H'.$i);
+				$activeWorksheet->getStyle(/ .$i)
 								->getNumberFormat()
 								->setFormatCode('"RM "#,##0.00');
-				$activeWorksheet->setCellValue('X'.$i, $utHours);
-				$activeWorksheet->setCellValue('Y' . $i, '=X'.$i.'*J'.$i);
-				$activeWorksheet->getStyle('Y' .$i)				
+				$activeWorksheet->setCellValue(/.$i, $utHours);
+				$activeWorksheet->setCellValue(/ . $i, '=X'.$i.'*J'.$i);
+				$activeWorksheet->getStyle(/ .$i)
 								->getNumberFormat()
 								->setFormatCode('"RM "#,##0.00');
-				$activeWorksheet->setCellValue('Z'.$i, '=Y'.$i.'+W'.$i.'+U'.$i.'+T'.$i);
-				$activeWorksheet->getStyle('Z' .$i)				
+				$activeWorksheet->setCellValue(/.$i, '=Y'.$i.'+W'.$i.'+U'.$i.'+T'.$i);
+				$activeWorksheet->getStyle(/ .$i)
 								->getNumberFormat()
 								->setFormatCode('"RM "#,##0.00');
 				$activeWorksheet->setCellValue('AA'.$i, '=S'.$i.'-Z'.$i);
@@ -718,35 +718,35 @@ class Salary extends BaseController
 				$i++;
 				$j++;
 			}
-			$activeWorksheet->getColumnDimension('B')->setAutoSize(true);
-			$activeWorksheet->getColumnDimension('C')->setAutoSize(true);
-			$activeWorksheet->getColumnDimension('D')->setAutoSize(true);
-			$activeWorksheet->getColumnDimension('E')->setAutoSize(true);
-			$activeWorksheet->getColumnDimension('F')->setAutoSize(true);
-			$activeWorksheet->getColumnDimension('G')->setAutoSize(true);
-			$activeWorksheet->getColumnDimension('H')->setAutoSize(true);
-			$activeWorksheet->getColumnDimension('I')->setAutoSize(true);
-			$activeWorksheet->getColumnDimension('J')->setAutoSize(true);
-			$activeWorksheet->getColumnDimension('k')->setAutoSize(true);
-			$activeWorksheet->getColumnDimension('L')->setAutoSize(true);
-			$activeWorksheet->getColumnDimension('M')->setAutoSize(true);
-			$activeWorksheet->getColumnDimension('N')->setAutoSize(true);
-			$activeWorksheet->getColumnDimension('P')->setAutoSize(true);
-			$activeWorksheet->getColumnDimension('Q')->setAutoSize(true);
-			$activeWorksheet->getColumnDimension('R')->setAutoSize(true);
-			$activeWorksheet->getColumnDimension('S')->setAutoSize(true);
-			$activeWorksheet->getColumnDimension('T')->setAutoSize(true);
-			$activeWorksheet->getColumnDimension('U')->setAutoSize(true);
-			$activeWorksheet->getColumnDimension('V')->setAutoSize(true);
-			$activeWorksheet->getColumnDimension('W')->setAutoSize(true);
-			$activeWorksheet->getColumnDimension('X')->setAutoSize(true);
-			$activeWorksheet->getColumnDimension('Y')->setAutoSize(true);
-			$activeWorksheet->getColumnDimension('Z')->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+			$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
 			$activeWorksheet->getColumnDimension('AA')->setAutoSize(true);
 			
 			//Get TOTAL
-			//$activeWorksheet->setCellValue('F'.$i, $total->tbsalary);
-			//$activeWorksheet->getStyle('F' .$i)				
+			//$activeWorksheet->setCellValue(/.$i, $total->tbsalary);
+			//$activeWorksheet->getStyle(/ .$i)
 				//				->getNumberFormat()
 					//			->setFormatCode('"RM "#,##0.00');
 			//Set lef to all cells

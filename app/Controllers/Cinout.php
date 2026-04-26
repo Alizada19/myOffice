@@ -33,12 +33,12 @@ class Cinout extends BaseController
 			//Check my role
 			$myrole = $this->session->get('myRole');
 			$shops = array(
-				'1'=>'B&S',
-				'2'=>'GILASCO',
-				'3'=>'ESI',
-				'4'=>'ESW',
-				'5'=>'JOHONI-Q',
-				'6'=>'E66A',
+				/=>'B&S',
+				/=>'GILASCO',
+				/=>'ESI',
+				/=>'ESW',
+				/=>'JOHONI-Q',
+				/=>'E66A',
 				'10'=>'ME Perfume',
 				'11'=>'JOHONI JB'
 				 );
@@ -151,12 +151,12 @@ class Cinout extends BaseController
 			$str = '';
 			$myrole = $this->session->get('myRole');
 			$shops = array(
-				'1'=>'B&S',
-				'2'=>'GILASCO',
-				'3'=>'ESI',
-				'4'=>'ESW',
-				'5'=>'JOHONI-Q',
-				'6'=>'E66A',
+				/=>'B&S',
+				/=>'GILASCO',
+				/=>'ESI',
+				/=>'ESW',
+				/=>'JOHONI-Q',
+				/=>'E66A',
 				'10'=>'ME Perfume',
 				'11'=>'JOHONI JB'
 				 );
@@ -263,7 +263,7 @@ class Cinout extends BaseController
 			$rid = $this->SalaryModel->customerSave($data, 'customer');  
 			if($rid)
 			{ 
-				return redirect()->to(base_url('codeigniter/public/customerAdd')); exit;
+				return redirect()->to(base_url('customerAdd')); exit;
 			}
 			else
 			{
@@ -342,7 +342,7 @@ class Cinout extends BaseController
 			$update = $this->SalaryModel->customerUpdate($data, $rid); 
 			if($update==1)
 			{
-				return redirect()->to(base_url('codeigniter/public/customerView/'.$rid.'/1'.'')); exit;
+				return redirect()->to(base_url('customerView/'.$rid.'/1/')); exit;
 			}
 			else
 			{
@@ -438,44 +438,44 @@ class Cinout extends BaseController
 		$j=1;
 		foreach($records AS $row)
 		{
-			$activeWorksheet->setCellValue('A'.$i, $j);
-			$activeWorksheet->setCellValue('B'.$i, date_format(date_create($row->saveDate), 'd/m/Y'));
-			$activeWorksheet->setCellValue('C'.$i, bname($row->location));
-			$activeWorksheet->setCellValue('D'.$i, $row->cname);
-			$activeWorksheet->setCellValue('E'.$i, $row->phone);
+			$activeWorksheet->setCellValue(/.$i, $j);
+			$activeWorksheet->setCellValue(/.$i, date_format(date_create($row->saveDate), 'd/m/Y'));
+			$activeWorksheet->setCellValue(/.$i, bname($row->location));
+			$activeWorksheet->setCellValue(/.$i, $row->cname);
+			$activeWorksheet->setCellValue(/.$i, $row->phone);
 			if($row->tr == 1)
 			{	
-				$activeWorksheet->setCellValue('F'.$i, 'T');
+				$activeWorksheet->setCellValue(/.$i, /);
 			}
 			else
 			{
-				$activeWorksheet->setCellValue('F'.$i, 'R');
+				$activeWorksheet->setCellValue(/.$i, /);
 			}		
 			if($row->gender == 1)
 			{	
-				$activeWorksheet->setCellValue('G'.$i, 'Male');
+				$activeWorksheet->setCellValue(/.$i, 'Male');
 			}
 			else
 			{
-				$activeWorksheet->setCellValue('G'.$i, 'Female');
+				$activeWorksheet->setCellValue(/.$i, 'Female');
 			}
-			$activeWorksheet->setCellValue('H'.$i, calculateAge($row->dob));
-			$activeWorksheet->setCellValue('I'.$i, date_format(date_create($row->dob), 'd/m/Y'));
-			$activeWorksheet->setCellValue('J'.$i,$row->product);
-			$activeWorksheet->setCellValue('K'.$i,$row->invamount);
+			$activeWorksheet->setCellValue(/.$i, calculateAge($row->dob));
+			$activeWorksheet->setCellValue(/.$i, date_format(date_create($row->dob), 'd/m/Y'));
+			$activeWorksheet->setCellValue(/.$i,$row->product);
+			$activeWorksheet->setCellValue(/.$i,$row->invamount);
 			$i++;
 			$j++;
 		}
-		$activeWorksheet->getColumnDimension('B')->setAutoSize(true);
-		$activeWorksheet->getColumnDimension('C')->setAutoSize(true);
-		$activeWorksheet->getColumnDimension('D')->setAutoSize(true);
-		$activeWorksheet->getColumnDimension('E')->setAutoSize(true);
-		$activeWorksheet->getColumnDimension('F')->setAutoSize(true);
-		$activeWorksheet->getColumnDimension('G')->setAutoSize(true);
-		$activeWorksheet->getColumnDimension('H')->setAutoSize(true);
-		$activeWorksheet->getColumnDimension('I')->setAutoSize(true);
-		$activeWorksheet->getColumnDimension('J')->setAutoSize(true);
-		$activeWorksheet->getColumnDimension('K')->setAutoSize(true);
+		$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+		$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+		$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+		$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+		$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+		$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+		$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+		$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+		$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
+		$activeWorksheet->getColumnDimension(/)->setAutoSize(true);
 		
 		$writer = new Xlsx($spreadsheet);
 		//$writer->save('hello world.xlsx'); 

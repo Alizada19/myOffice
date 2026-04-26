@@ -10,7 +10,7 @@ function init()
     {
         if (tabListItems[i].nodeName == "LI")
         {
-            var tabLink     = getFirstChildWithTagName(tabListItems[i], 'A');
+            var tabLink     = getFirstChildWithTagName(tabListItems[i], /);
             var id          = getHash(tabLink.getAttribute('href'));
             tabLinks[id]    = tabLink;
             contentDivs[id] = document.getElementById(id);
@@ -85,7 +85,7 @@ function getFirstChildWithTagName(element, tagName)
 
 function getHash(url)
 {
-    var hashPos = url.lastIndexOf('#');
+    var hashPos = url.lastIndexOf(/);
     return url.substring(hashPos + 1);
 }
 

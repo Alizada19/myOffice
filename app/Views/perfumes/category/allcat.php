@@ -5,10 +5,10 @@
     <meta name="keywords" content="Available Colors">
     <meta name="description" content="">
     <title><?=$title?></title>
-    <link rel="stylesheet" href="<?=base_url('codeigniter/public/')?>passets/nicepage.css" media="screen">
-<link rel="stylesheet" href="<?=base_url('codeigniter/public/')?>passets/index.css" media="screen">
-    <script class="u-script" type="text/javascript" src="<?=base_url('codeigniter/public/')?>passets/jquery-1.9.1.min.js" defer=""></script>
-    <script class="u-script" type="text/javascript" src="<?=base_url('codeigniter/public/')?>passets/nicepage.js" defer=""></script>
+    <link rel="stylesheet" href="<?=base_url()?>passets/nicepage.css" media="screen">
+<link rel="stylesheet" href="<?=base_url()?>passets/index.css" media="screen">
+    <script class="u-script" type="text/javascript" src="<?=base_url()?>passets/jquery-1.9.1.min.js" defer=""></script>
+    <script class="u-script" type="text/javascript" src="<?=base_url()?>passets/nicepage.js" defer=""></script>
     <meta name="generator" content="Johoni, johoni.com">
     
     
@@ -46,7 +46,7 @@
       animation: spin 1s linear infinite;
     }
 	.full-page-bg {
-      background-image: url('<?=base_url('codeigniter/public/')?>images/<?=$cimage?>'); /* Add your image URL here */
+      background-image: url('<?=base_url()?>images/<?=$cimage?>'); /* Add your image URL here */
       background-size: 100% 100%; /* Ensure the image covers the entire page */
 	  background-attachment: fixed;
       background-position: center center; /* Center the image */
@@ -58,7 +58,7 @@
     }
   </style>
 <div id="loader">
-	<img src="<?=base_url('codeigniter/public/')?>images/loading.gif" alt="Loading">
+	<img src="<?=base_url()?>images/loading.gif" alt="Loading">
 	Searching Your Perfumes...
     <!--<div class="spinner"></div>-->
  </div>
@@ -67,7 +67,7 @@
       <div class="u-clearfix u-sheet u-sheet-1">
         <div class="u-align-center u-container-align-center u-container-style u-group u-group-1">
           <div class="u-container-layout u-valign-middle u-container-layout-1">
-            <h2 class="u-custom-font u-font-roboto-slab u-text u-text-1"><a href="<?= base_url('codeigniter/public/perfumes/display')?>?>">All 	Available</a></h2>
+            <h2 class="u-custom-font u-font-roboto-slab u-text u-text-1"><a href="<?= base_url('perfumes/display')?>?>">All 	Available</a></h2>
             <h6 class="u-text u-text-custom-color-2 u-text-2">Here Are Your Preference</h6>
           </div>
         </div>
@@ -81,7 +81,7 @@
 			?>	
 			  <div class="u-container-style u-layout-cell u-left-cell u-size-20 u-size-20-md u-layout-cell-1">
                 <div class="u-container-layout u-container-layout-2">
-                  <img class="u-image u-image-1" src="<?= base_url('codeigniter/public/')?><?=getImage($row->Id)?>">
+                  <img class="u-image u-image-1" src="<?= base_url()?><?=getImage($row->Id)?>">
                   <h4 class="u-align-center u-text u-text-custom-color-2 u-text-3"><?=$row->name?>
                   </h4>
                   <p class="u-align-center u-text u-text-4"><!--$299.95--></p>

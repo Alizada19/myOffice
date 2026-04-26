@@ -89,7 +89,7 @@
 	</tbody>
 </table>
 	<div class="row" style="margin:15px 15px 15px 30%;;width:70%;">	
-	    <a title="Edit Record" href="<?=base_url('codeigniter/public/customerUpdate/')?><?=$row->Id?>"><input type="button" name="btn_result" style="width:200px;" class="btn btn-primary line" value="Update" /></a>
+	    <a title="Edit Record" href="<?=base_url('customerUpdate/')?><?=$row->Id?>"><input type="button" name="btn_result" style="width:200px;" class="btn btn-primary line" value="Update" /></a>
 	</div>
 </div>
 

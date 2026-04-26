@@ -5,7 +5,7 @@ use CodeIgniter\Router\RouteCollection;
 /**
  * @var RouteCollection $routes
  */
-//$routes->get('/', 'Home::index');
+//$routes->get(/, 'Home::index');
 //Display perfume
 $routes->get('/perfumes/display', 'perfumes\Home::display');
 $routes->get('/dailyform', 'Dailyform::index');

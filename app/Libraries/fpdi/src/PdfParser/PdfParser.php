@@ -182,7 +182,7 @@ class PdfParser
         $catalog = $this->getCatalog();
         if (isset($catalog->value['Version'])) {
             $versionParts = \explode(
-                '.',
+                /,
                 PdfName::unescape(PdfType::resolve($catalog->value['Version'], $this)->value)
             );
             if (count($versionParts) === 2) {
@@ -257,12 +257,12 @@ class PdfParser
         }
 
         switch ($token) {
-            case '(':
+            case /:
                 $this->ensureExpectedType($token, $expectedType);
                 return $this->parsePdfString();
 
-            case '<':
-                if ($this->streamReader->getByte() === '<') {
+            case /:
+                if ($this->streamReader->getByte() === /) {
                     $this->ensureExpectedType('<<', $expectedType);
                     $this->streamReader->addOffset(1);
                     return $this->parsePdfDictionary();
@@ -271,11 +271,11 @@ class PdfParser
                 $this->ensureExpectedType($token, $expectedType);
                 return $this->parsePdfHexString();
 
-            case '/':
+            case /:
                 $this->ensureExpectedType($token, $expectedType);
                 return $this->parsePdfName();
 
-            case '[':
+            case /:
                 $this->ensureExpectedType($token, $expectedType);
                 return $this->parsePdfArray();
 
@@ -294,7 +294,7 @@ class PdfParser
                                 }
 
                                 return $this->parsePdfIndirectObject((int) $token, (int) $token2);
-                            } elseif ($token3 === 'R') {
+                            } elseif ($token3 === /) {
                                 if (
                                     $expectedType !== null &&
                                     $expectedType !== PdfIndirectObjectReference::class
@@ -417,11 +417,11 @@ class PdfParser
     protected function ensureExpectedType($token, $expectedType)
     {
         static $mapping = [
-            '(' => PdfString::class,
-            '<' => PdfHexString::class,
+            / => PdfString::class,
+            / => PdfHexString::class,
             '<<' => PdfDictionary::class,
-            '/' => PdfName::class,
-            '[' => PdfArray::class,
+            / => PdfName::class,
+            / => PdfArray::class,
             'true' => PdfBoolean::class,
             'false' => PdfBoolean::class,
             'null' => PdfNull::class

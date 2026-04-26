@@ -62,9 +62,9 @@ class Printpdfdatebased extends BaseController
 
 
 		// add a page
-		$pdf->AddPage('L','A4');
+		$pdf->AddPage(/,'A4');
 
-		$pdf->Write(0, '', '', 0, 'L', true, 0, false, false, 0);
+		$pdf->Write(0, '', '', 0, /, true, 0, false, false, 0);
 
 		$pdf->SetFont('helvetica', '', 12);
 
@@ -157,7 +157,7 @@ class Printpdfdatebased extends BaseController
 			//header('Content-Type: application/pdf');
 			//header('Content-Disposition: attachment; filename=nightlyReportPDF.pdf');
 			//Close and output PDF document
-			$pdf->Output('Report of -'.date_format(date_create($sdate), 'd/m/Y').'.pdf', 'I');
+			$pdf->Output('Report of -'.date_format(date_create($sdate), 'd/m/Y').'.pdf', /);
 			
 			
 			echo APPPATH; exit;
@@ -218,9 +218,9 @@ class Printpdfdatebased extends BaseController
 
 
 			// add a page
-			$pdf->AddPage('L','A4');
+			$pdf->AddPage(/,'A4');
 
-			$pdf->Write(0, '', '', 0, 'L', true, 0, false, false, 0);
+			$pdf->Write(0, '', '', 0, /, true, 0, false, false, 0);
 
 			$pdf->SetFont('helvetica', '', 14);
 
@@ -261,7 +261,7 @@ class Printpdfdatebased extends BaseController
 							$tbl .='		
 									<tr style="">
 										<td align="center">'.$i.'</td>
-										<td>'.date('l', strtotime($j)).'</td>
+										<td>'.date(/, strtotime($j)).'</td>
 										<td>'.date_format(date_create($j), 'd/m/Y').'</td>
 										<td>RM 0</td>
 										
@@ -274,7 +274,7 @@ class Printpdfdatebased extends BaseController
 							
 							<tr style="">
 								<td align="center">'.$i.'</td>
-								<td>'.date('l', strtotime($row->ddate)).'</td>
+								<td>'.date(/, strtotime($row->ddate)).'</td>
 								<td>'.date_format(date_create($row->ddate), 'd/m/Y').'</td>
 								<td>RM '.number_format($row->totalAmount, 2).'</td>
 								
@@ -299,7 +299,7 @@ class Printpdfdatebased extends BaseController
 				//header('Content-Type: application/pdf');
 				//header('Content-Disposition: attachment; filename=nightlyReportPDF.pdf');
 				//Close and output PDF document
-				$pdf->Output('Report of -'.date_format(date_create($sdate), 'd/m/Y').'.pdf', 'I');
+				$pdf->Output('Report of -'.date_format(date_create($sdate), 'd/m/Y').'.pdf', /);
 				
 				
 				echo APPPATH; exit;

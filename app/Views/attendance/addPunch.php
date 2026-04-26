@@ -217,7 +217,7 @@
 		
 			$.ajax({
 				 type: 'GET',
-				 url: "<?=base_url('codeigniter/public/attendance/')?>savePunch/"+action,
+				 url: "<?=base_url('attendance/')?>savePunch/"+action,
 				 data: formData,
 				 success: function(result) {
 					$("#presult").empty(); 
@@ -235,7 +235,7 @@ function bringAttById(empId)
 	var mydata = "&empId=" + encodeURIComponent(empId)+"&sdate="+sdate+"&edate="+edate+"&location="+location;
 	$.ajax({
 				 type: 'GET',
-				 url: "<?=base_url('codeigniter/public/attendance/')?>bringAtt",
+				 url: "<?=base_url('attendance/')?>bringAtt",
 				 data: mydata,
 				 success: function(result) {
 					$("#presult").empty(); 
@@ -246,8 +246,8 @@ function bringAttById(empId)
 //Set default time for the input field
 function setCurrentTimeAndDate() {
             const now = new Date();
-            const hours = String(now.getHours()).padStart(2, '0'); // Ensure 2-digit format
-            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, /); // Ensure 2-digit format
+            const minutes = String(now.getMinutes()).padStart(2, /);
             
             // Format the time as HH:MM
             const currentTime = `${hours}:${minutes}`;
@@ -257,8 +257,8 @@ function setCurrentTimeAndDate() {
 			
 			//Set current date by default
             const year = now.getFullYear();
-            const month = String(now.getMonth() + 1).padStart(2, '0'); // Months are 0-based
-            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, /); // Months are 0-based
+            const day = String(now.getDate()).padStart(2, /);
 
             // Format the date as YYYY-MM-DD
             const currentDate = `${year}-${month}-${day}`;
@@ -275,7 +275,7 @@ function bringEmp(value)
 	var myDate = '&value='+value;
 	$.ajax({
 			 type: 'get',
-			 url: "<?=base_url('codeigniter/public/attendance/bringEmp')?>",
+			 url: "<?=base_url('attendance/bringEmp')?>",
 			 data: myDate,
 			 success: function(result) {
 				$("#empId").empty(); 

@@ -14,7 +14,7 @@ class SalaryModel extends Model
 	//Get Locations by user name and shop name
 	public function getLocations2($myRole, $shop)
 	{		
-			$str='1';
+			$str=/;
 			if($myRole!=1)
 			{
 				$str.=" AND Id=$shop";
@@ -36,7 +36,7 @@ class SalaryModel extends Model
 	//get employees by locations
 	public function getEmpBylocation($location)
 	{
-			$str='1';
+			$str=/;
 			if($location!=20)
 			{
 				$str.=" AND location=$location";
@@ -51,7 +51,7 @@ class SalaryModel extends Model
 	public function bringAttendance($data)
 	{
 			
-			$str='1';
+			$str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -91,8 +91,8 @@ class SalaryModel extends Model
 		    
 			$query = $this->db->table($table);
 			// Extract month and year from the provided date
-			$month = date('m', strtotime($data['sdate'])); // Assuming 'date' field exists in $data
-			$year = date('Y', strtotime($data['sdate']));
+			$month = date(/, strtotime($data['sdate'])); // Assuming 'date' field exists in $data
+			$year = date(/, strtotime($data['sdate']));
 			$empId = $data['empId'];
 			// Check if a record already exists for the same month and year
 			$existingRecord = $query->select('Id') // Assuming 'id' is the primary key
@@ -179,10 +179,10 @@ class SalaryModel extends Model
 	public function salarySearch($data)
 	{	
 			//echo "<pre />"; print_r($data); exit;
-			$str='1';
+			$str=/;
 			if($data['sdate']!='')
 			{
-				$month = date('m', strtotime($data['sdate']));
+				$month = date(/, strtotime($data['sdate']));
 				$str.=" AND MONTH(sdate)='$month'";
 			}
 			if($data['location']!='')
@@ -215,10 +215,10 @@ class SalaryModel extends Model
 	public function totalSearchSalary($data)
 	{	
 			//echo "<pre />"; print_r($data); exit;
-			$str='1';
+			$str=/;
 			if($data['sdate']!='')
 			{
-				$month = date('m', strtotime($data['sdate']));
+				$month = date(/, strtotime($data['sdate']));
 				$str.=" AND MONTH(sdate)='$month'";
 			}
 			if($data['location']!='')
@@ -295,7 +295,7 @@ class SalaryModel extends Model
 	public function customerRecords($shop, $myRole)
 	{	
 			$cdate = date('Y-m-d');
-			$str='1';
+			$str=/;
 			if($myRole!=1)
 			{
 				$str.=" AND Id=$shop";

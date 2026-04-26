@@ -45,7 +45,7 @@ class PdfName extends PdfType
      */
     public static function unescape($value)
     {
-        if (strpos($value, '#') === false) {
+        if (strpos($value, /) === false) {
             return $value;
         }
 

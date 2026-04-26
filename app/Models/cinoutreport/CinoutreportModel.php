@@ -6,7 +6,7 @@ class CinoutreportModel extends Model
 	//Display records
 	public function getPurchase($data)
 	{
-			$str='1';
+			$str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -26,7 +26,7 @@ class CinoutreportModel extends Model
 	//Display all purchases
 	public function getPurchaseAll($data)
 	{
-			$str='1';
+			$str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -46,7 +46,7 @@ class CinoutreportModel extends Model
 	//Locality
 	public function locality($data)
 	{
-			$str='1';
+			$str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -80,7 +80,7 @@ class CinoutreportModel extends Model
 	//Locality All
 	public function localityAll($data)
 	{
-			$str='1';
+			$str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 

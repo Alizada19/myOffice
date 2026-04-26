@@ -78,6 +78,6 @@
 		
 		
 		<div class="submit-btn" style="margin-bottom:10px;">	
-			<a title="Edit Record" href="<?=base_url('codeigniter/public/updateCheque/')?><?=$query->Id?>"><input type="button" name="btn_result" style="width:100px;" class="btn btn-primary line" value="Update" /></a>
+			<a title="Edit Record" href="<?=base_url('updateCheque/')?><?=$query->Id?>"><input type="button" name="btn_result" style="width:100px;" class="btn btn-primary line" value="Update" /></a>
 		</div>
 	</div>

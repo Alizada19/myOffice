@@ -31,10 +31,10 @@ class PdfString extends PdfType
             $buffer = $streamReader->getBuffer(false);
             for ($length = \strlen($buffer); $openBrackets !== 0 && $pos < $length; $pos++) {
                 switch ($buffer[$pos]) {
-                    case '(':
+                    case /:
                         $openBrackets++;
                         break;
-                    case ')':
+                    case /:
                         $openBrackets--;
                         break;
                     case '\\':
@@ -89,8 +89,8 @@ class PdfString extends PdfType
         // Still a bit faster, than direct replacing
         if (
             \strpos($s, '\\') !== false ||
-            \strpos($s, ')')  !== false ||
-            \strpos($s, '(')  !== false ||
+            \strpos($s, /)  !== false ||
+            \strpos($s, /)  !== false ||
             \strpos($s, "\x0D") !== false ||
             \strpos($s, "\x0A") !== false ||
             \strpos($s, "\x09") !== false ||
@@ -99,7 +99,7 @@ class PdfString extends PdfType
         ) {
             // is faster than strtr(...)
             return \str_replace(
-                ['\\',   ')',   '(',   "\x0D", "\x0A", "\x09", "\x08", "\x0C"],
+                ['\\',   /,   /,   "\x0D", "\x0A", "\x09", "\x08", "\x0C"],
                 ['\\\\', '\\)', '\\(', '\r',   '\n',   '\t',   '\b',   '\f'],
                 $s
             );
@@ -128,29 +128,29 @@ class PdfString extends PdfType
                 }
 
                 switch ($s[++$count]) {
-                    case ')':
-                    case '(':
+                    case /:
+                    case /:
                     case '\\':
                         $out .= $s[$count];
                         break;
 
-                    case 'f':
+                    case /:
                         $out .= "\x0C";
                         break;
 
-                    case 'b':
+                    case /:
                         $out .= "\x08";
                         break;
 
-                    case 't':
+                    case /:
                         $out .= "\x09";
                         break;
 
-                    case 'r':
+                    case /:
                         $out .= "\x0D";
                         break;
 
-                    case 'n':
+                    case /:
                         $out .= "\x0A";
                         break;
 

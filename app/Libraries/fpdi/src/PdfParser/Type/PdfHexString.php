@@ -29,7 +29,7 @@ class PdfHexString extends PdfType
 
         while (true) {
             $buffer = $streamReader->getBuffer(false);
-            $pos = \strpos($buffer, '>', $bufferOffset);
+            $pos = \strpos($buffer, /, $bufferOffset);
             if ($pos === false) {
                 if (!$streamReader->increaseLength()) {
                     return false;

@@ -41,7 +41,7 @@ class DailyModel extends Model
 	{
 		    
 			//$query = $this->db->query("SELECT * FROM daily WHERE DATE(sdate) = CURDATE()");
-			$query = $this->db->query("SELECT * FROM daily WHERE shop='2'");
+			$query = $this->db->query("SELECT * FROM daily WHERE shop=/");
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
 			//$data['cat_data'] = $res;
@@ -52,7 +52,7 @@ class DailyModel extends Model
 	{
 		    
 			//$query = $this->db->query("SELECT * FROM daily WHERE DATE(sdate) = CURDATE()");
-			$query = $this->db->query("SELECT * FROM daily WHERE shop='1'");
+			$query = $this->db->query("SELECT * FROM daily WHERE shop=/");
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
 			//$data['cat_data'] = $res;
@@ -63,7 +63,7 @@ class DailyModel extends Model
 	{
 		    
 			//$query = $this->db->query("SELECT * FROM daily WHERE DATE(sdate) = CURDATE()");
-			$query = $this->db->query("SELECT * FROM daily WHERE shop IN('3', '4', '5', '6', '7')");
+			$query = $this->db->query("SELECT * FROM daily WHERE shop IN(/, /, /, /, /)");
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
 			//$data['cat_data'] = $res;
@@ -108,7 +108,7 @@ class DailyModel extends Model
 		    $edate =  $data['edate']; 
 		    $shop =  $data['shop']; 
 			
-			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN '$sdate' AND '$edate' AND shop='2'");	
+			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN '$sdate' AND '$edate' AND shop=/");
 			$res = $query->getRow(); 
 			//echo "<pre />"; print_r($res); exit;
 			return $res;
@@ -132,7 +132,7 @@ class DailyModel extends Model
 		    $edate =  $data['edate']; 
 		    $shop =  $data['shop']; 
 			
-			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN '$sdate' AND '$edate' AND shop='1'");	
+			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN '$sdate' AND '$edate' AND shop=/");
 			$res = $query->getRow(); 
 			//echo "<pre />"; print_r($res); exit;
 			return $res;
@@ -145,7 +145,7 @@ class DailyModel extends Model
 		    $edate =  $data['edate']; 
 		    $shop =  $data['shop']; 
 			
-			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN '$sdate' AND '$edate' AND shop IN('3', '4', '5', '6', '7', '11')");	
+			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN '$sdate' AND '$edate' AND shop IN(/, /, /, /, /, '11')");
 			$res = $query->getRow(); 
 			//echo "<pre />"; print_r($res); exit;
 			return $res;
@@ -157,7 +157,7 @@ class DailyModel extends Model
 		    $edate =  $data['edate']; 
 		    $shop =  $data['shop']; 
 			
-			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN '$sdate' AND '$edate' AND shop IN('2', '12')");	
+			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN '$sdate' AND '$edate' AND shop IN(/, '12')");
 			$res = $query->getRow(); 
 			//echo "<pre />"; print_r($res); exit;
 			return $res;
@@ -169,7 +169,7 @@ class DailyModel extends Model
 		    $edate =  $data['edate']; 
 		    $shop =  $data['shop']; 
 			
-			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN '$sdate' AND '$edate' AND shop='3'");	
+			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN '$sdate' AND '$edate' AND shop=/");
 			$res = $query->getRow(); 
 			//echo "<pre />"; print_r($res); exit;
 			return $res;
@@ -193,7 +193,7 @@ class DailyModel extends Model
 		    $edate =  $data['edate']; 
 		    $shop =  $data['shop']; 
 			
-			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN '$sdate' AND '$edate' AND shop='4'");	
+			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN '$sdate' AND '$edate' AND shop=/");
 			$res = $query->getRow(); 
 			//echo "<pre />"; print_r($res); exit;
 			return $res;
@@ -206,7 +206,7 @@ class DailyModel extends Model
 		    $edate =  $data['edate']; 
 		    $shop =  $data['shop']; 
 			
-			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN '$sdate' AND '$edate' AND shop='5'");	
+			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN '$sdate' AND '$edate' AND shop=/");
 			$res = $query->getRow(); 
 			//echo "<pre />"; print_r($res); exit;
 			return $res;
@@ -219,7 +219,7 @@ class DailyModel extends Model
 		    $edate =  $data['edate']; 
 		    $shop =  $data['shop']; 
 			
-			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN '$sdate' AND '$edate' AND shop='7'");	
+			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN '$sdate' AND '$edate' AND shop=/");
 			$res = $query->getRow(); 
 			//echo "<pre />"; print_r($res); exit;
 			return $res;
@@ -231,7 +231,7 @@ class DailyModel extends Model
 		    $edate =  $data['edate']; 
 		    $shop =  $data['shop']; 
 			
-			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN '$sdate' AND '$edate' AND shop='6'");	
+			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN '$sdate' AND '$edate' AND shop=/");
 			$res = $query->getRow(); 
 			//echo "<pre />"; print_r($res); exit;
 			return $res;
@@ -291,7 +291,7 @@ class DailyModel extends Model
 	public function tamayn()
 	{		
 		    
-			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN CURDATE() AND CURDATE() AND shop='2'");	
+			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN CURDATE() AND CURDATE() AND shop=/");
 			$res = $query->getRow(); 
 			//echo "<pre />"; print_r($res); exit;
 			return $res;
@@ -301,7 +301,7 @@ class DailyModel extends Model
 	public function bergayan()
 	{		 
 			
-			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN CURDATE() AND CURDATE() AND shop='1'");	
+			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN CURDATE() AND CURDATE() AND shop=/");
 			$res = $query->getRow(); 
 			//echo "<pre />"; print_r($res); exit;
 			return $res;
@@ -311,7 +311,7 @@ class DailyModel extends Model
 	public function edenn()
 	{		
 			
-			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN CURDATE() AND CURDATE() AND shop IN('3', '4', '5', '6', '7')");	
+			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN CURDATE() AND CURDATE() AND shop IN(/, /, /, /, /)");
 			$res = $query->getRow(); 
 			//echo "<pre />"; print_r($res); exit;
 			return $res;
@@ -320,7 +320,7 @@ class DailyModel extends Model
 	//Search all si
 	public function edensin()
 	{				
-			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN CURDATE() AND CURDATE() AND shop='3'");	
+			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN CURDATE() AND CURDATE() AND shop=/");
 			$res = $query->getRow(); 
 			//echo "<pre />"; print_r($res); exit;
 			return $res;
@@ -329,7 +329,7 @@ class DailyModel extends Model
 	//Search all sw
 	public function edenswn()
 	{					
-			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN CURDATE() AND CURDATE() AND shop='4'");	
+			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN CURDATE() AND CURDATE() AND shop=/");
 			$res = $query->getRow(); 
 			//echo "<pre />"; print_r($res); exit;
 			return $res;
@@ -338,7 +338,7 @@ class DailyModel extends Model
 	//Search JOHONI 
 	public function edenjon()
 	{					
-			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN CURDATE() AND CURDATE() AND shop='5'");	
+			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN CURDATE() AND CURDATE() AND shop=/");
 			$res = $query->getRow(); 
 			//echo "<pre />"; print_r($res); exit;
 			return $res;
@@ -348,7 +348,7 @@ class DailyModel extends Model
 	//Search JOHONI-2 
 	public function edenjon2()
 	{					
-			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN CURDATE() AND CURDATE() AND shop='7'");	
+			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN CURDATE() AND CURDATE() AND shop=/");
 			$res = $query->getRow(); 
 			//echo "<pre />"; print_r($res); exit;
 			return $res;
@@ -356,7 +356,7 @@ class DailyModel extends Model
 	//Search Eden 66A
 	public function edenan()
 	{					
-			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN CURDATE() AND CURDATE() AND shop='6'");	
+			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount FROM daily WHERE sdate BETWEEN CURDATE() AND CURDATE() AND shop=/");
 			$res = $query->getRow(); 
 			//echo "<pre />"; print_r($res); exit;
 			return $res;
@@ -427,7 +427,7 @@ class DailyModel extends Model
 	public function chequereports()
 	{
 		    
-			$query = $this->db->query("SELECT * FROM payments WHERE ptype='1' ORDER BY ddate ASC");
+			$query = $this->db->query("SELECT * FROM payments WHERE ptype=/ ORDER BY ddate ASC");
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
 			//$data['cat_data'] = $res;
@@ -437,7 +437,7 @@ class DailyModel extends Model
 	//Get specefic cheque reports
 	public function chequeSpeceficReport($data)
 	{
-			$str='1';
+			$str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -454,7 +454,7 @@ class DailyModel extends Model
 				$cno=$data['cno']; 
 				$str.=" AND cno=$cno";
 			}	
-			$query = $this->db->query("SELECT * FROM payments WHERE $str AND ptype='1' ORDER BY ddate");
+			$query = $this->db->query("SELECT * FROM payments WHERE $str AND ptype=/ ORDER BY ddate");
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
 			//$data['cat_data'] = $res;
@@ -464,7 +464,7 @@ class DailyModel extends Model
 	public function chequeTotal()
 	{
 		    
-			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE ptype='1'");
+			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE ptype=/");
 			$res = $query->getRow(); 
 			//echo $res->totalAmount ; exit;
 			//$data['cat_data'] = $res;
@@ -474,7 +474,7 @@ class DailyModel extends Model
 	//Bring cheque specefic results
 	public function chequeSpeceficTotal($data)
 	{
-		    $str='1';
+		    $str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -491,7 +491,7 @@ class DailyModel extends Model
 				$cno=$data['cno']; 
 				$str.=" AND cno=$cno";
 			}	
-			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE $str AND ptype='1'");
+			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE $str AND ptype=/");
 			$res = $query->getRow(); 
 			//echo $res->totalAmount ; exit;
 			//$data['cat_data'] = $res;
@@ -501,7 +501,7 @@ class DailyModel extends Model
 	public function ocashreports()
 	{
 		    
-			$query = $this->db->query("SELECT * FROM payments WHERE ptype='2' ORDER BY ddate");
+			$query = $this->db->query("SELECT * FROM payments WHERE ptype=/ ORDER BY ddate");
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
 			//$data['cat_data'] = $res;
@@ -515,7 +515,7 @@ class DailyModel extends Model
 		    $edate =  $data['edate']; 
 		    $status =  $data['status']; 
 		    $cno =  $data['cno'];
-			$str='1';
+			$str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -532,7 +532,7 @@ class DailyModel extends Model
 				$cno=$data['cno']; 
 				$str.=" AND cno=$cno";
 			}
-			$query = $this->db->query("SELECT * FROM payments WHERE $str AND ptype='1' ORDER BY ddate ASC");
+			$query = $this->db->query("SELECT * FROM payments WHERE $str AND ptype=/ ORDER BY ddate ASC");
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
 			//$data['cat_data'] = $res;
@@ -546,7 +546,7 @@ class DailyModel extends Model
 		    $edate =  $data['edate']; 
 		    $status =  $data['status']; 
 			$cno =  $data['cno'];
-			$str='1';
+			$str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -564,7 +564,7 @@ class DailyModel extends Model
 				$str.=" AND cno=$cno";
 			}
 			
-			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE $str AND ptype='1'");
+			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE $str AND ptype=/");
 			$res = $query->getRow(); 
 			//echo "<pre />"; print_r($res); exit;
 			//$data['cat_data'] = $res;
@@ -575,7 +575,7 @@ class DailyModel extends Model
 	public function otreports()
 	{
 		    
-			$query = $this->db->query("SELECT * FROM payments WHERE ptype='2' ORDER BY ddate");
+			$query = $this->db->query("SELECT * FROM payments WHERE ptype=/ ORDER BY ddate");
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
 			//$data['cat_data'] = $res;
@@ -586,7 +586,7 @@ class DailyModel extends Model
 	public function otTotal()
 	{
 		    
-			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE ptype='2'");
+			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE ptype=/");
 			$res = $query->getRow(); 
 			//echo $res->totalAmount ; exit;
 			//$data['cat_data'] = $res;
@@ -597,7 +597,7 @@ class DailyModel extends Model
 	//OT specefic search
 	public function otsearch($data)
 	{		
-		    $str='1';
+		    $str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -626,7 +626,7 @@ class DailyModel extends Model
 				$str.=" AND pto=$creditor";
 			} 
 			
-			$query = $this->db->query("SELECT * FROM payments WHERE $str AND ptype='2' ORDER BY ddate");
+			$query = $this->db->query("SELECT * FROM payments WHERE $str AND ptype=/ ORDER BY ddate");
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
 			//$data['cat_data'] = $res;
@@ -636,7 +636,7 @@ class DailyModel extends Model
 	//Cheque Search total
 	public function otsearchtTotal($data)
 	{		
-		     $str='1';
+		     $str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -664,7 +664,7 @@ class DailyModel extends Model
 				$creditor=$data['creditor']; 
 				$str.=" AND pto=$creditor";
 			} 
-			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE $str AND ptype='2'");
+			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE $str AND ptype=/");
 			$res = $query->getRow(); 
 			//echo "<pre />"; print_r($res); exit;
 			//$data['cat_data'] = $res;
@@ -674,7 +674,7 @@ class DailyModel extends Model
 	//Search OT specefic records 
 	public function otSpeceficReportSearch($data)
 	{
-			$str='1';
+			$str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -702,7 +702,7 @@ class DailyModel extends Model
 				$creditor=$data['creditor']; 
 				$str.=" AND pto=$creditor";
 			}
-			$query = $this->db->query("SELECT * FROM payments WHERE $str AND ptype='2' ORDER BY ddate");
+			$query = $this->db->query("SELECT * FROM payments WHERE $str AND ptype=/ ORDER BY ddate");
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
 			//$data['cat_data'] = $res;
@@ -711,7 +711,7 @@ class DailyModel extends Model
 	//Bring total Sepecefic Records of OT
 	public function otSearchTotal($data)
 	{
-		    $str='1';
+		    $str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -742,7 +742,7 @@ class DailyModel extends Model
 			
 			$sdate = $data['sdate'];
 			$edate = $data['edate'];; 
-			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE $str AND ptype='2'");
+			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE $str AND ptype=/");
 			$res = $query->getRow(); 
 			//echo $res->totalAmount ; exit;
 			//$data['cat_data'] = $res;
@@ -772,7 +772,7 @@ class DailyModel extends Model
 	//All Reports specefic Search
 	public function allReportSearch($data)
 	{		
-		    $str='1';
+		    $str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -795,7 +795,7 @@ class DailyModel extends Model
 				$status=$data['status'];
 				if($status==1)
 				{
-					$str.=" AND status IN ('1', '10')";
+					$str.=" AND status IN (/, '10')";
 				}
 				else
 				{		
@@ -828,7 +828,7 @@ class DailyModel extends Model
 	//Cheque Search total
 	public function allReportSearchTotal($data)
 	{		
-		    $str='1';
+		    $str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -877,7 +877,7 @@ class DailyModel extends Model
 	//Get specefic cheque reports
 	public function chequeSpeceficReport2($data)
 	{
-			$str='1';
+			$str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -900,7 +900,7 @@ class DailyModel extends Model
 				$status=$data['status']; 
 				if($status==1)
 				{
-					$str.=" AND status IN ('1','10')";
+					$str.=" AND status IN (/,'10')";
 				}
 				else
 				{	
@@ -917,7 +917,7 @@ class DailyModel extends Model
 				$cno=$data['cno']; 
 				$str.=" AND cno=$cno";
 			} 
-			$query = $this->db->query("SELECT * FROM payments WHERE $str AND ptype='1' ORDER BY ddate");
+			$query = $this->db->query("SELECT * FROM payments WHERE $str AND ptype=/ ORDER BY ddate");
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
 			//$data['cat_data'] = $res;
@@ -928,7 +928,7 @@ class DailyModel extends Model
 	//Bring cheque specefic results total
 	public function chequeSpeceficTotal2($data)
 	{
-		    $str='1';
+		    $str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -951,7 +951,7 @@ class DailyModel extends Model
 				$status=$data['status']; 
 				if($status==1)
 				{
-					$str.=" AND status IN ('1','10')";
+					$str.=" AND status IN (/,'10')";
 				}
 				else
 				{	
@@ -968,7 +968,7 @@ class DailyModel extends Model
 				$cno=$data['cno']; 
 				$str.=" AND cno=$cno";
 			} 
-			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE $str AND ptype='1'");
+			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE $str AND ptype=/");
 			$res = $query->getRow(); 
 			//echo $res->totalAmount ; exit;
 			//$data['cat_data'] = $res;
@@ -989,7 +989,7 @@ class DailyModel extends Model
 	//Calculat the 10 coming days pending cheques 
 	public function pChequesChart()
 	{
-			$query = $this->db->query("SELECT SUM(t1.amount) AS tamount, t1.ddate AS dates FROM payments AS t1 WHERE t1.status ='1' GROUP BY t1.ddate");
+			$query = $this->db->query("SELECT SUM(t1.amount) AS tamount, t1.ddate AS dates FROM payments AS t1 WHERE t1.status =/ GROUP BY t1.ddate");
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
 			//$data['cat_data'] = $res;
@@ -1068,7 +1068,7 @@ class DailyModel extends Model
 	public function uncashreports()
 	{
 		    
-			$query = $this->db->query("SELECT * FROM payments WHERE ptype='4'");
+			$query = $this->db->query("SELECT * FROM payments WHERE ptype=/");
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
 			//$data['cat_data'] = $res;
@@ -1079,7 +1079,7 @@ class DailyModel extends Model
 	public function unTotal()
 	{
 		    
-			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE ptype='4'");
+			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE ptype=/");
 			$res = $query->getRow(); 
 			//echo $res->totalAmount ; exit;
 			//$data['cat_data'] = $res;
@@ -1124,7 +1124,7 @@ class DailyModel extends Model
 	//Get given date payments
 	public function givendatepayments($date)
 	{	
-			$query = $this->db->query("SELECT * FROM payments WHERE ddate = '$date' AND status='1' ORDER BY ptype");
+			$query = $this->db->query("SELECT * FROM payments WHERE ddate = '$date' AND status=/ ORDER BY ptype");
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
 			//$data['cat_data'] = $res;
@@ -1135,7 +1135,7 @@ class DailyModel extends Model
 	public function givenDateTotalPayments($date)
 	{
 		    
-			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE ddate = '$date' AND status='1'");
+			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE ddate = '$date' AND status=/");
 			$res = $query->getRow(); 
 			return $res;
 	}
@@ -1144,7 +1144,7 @@ class DailyModel extends Model
 	public function chequeTotalBydate($date)
 	{
 		    
-			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE ddate = '$date' AND status='1' AND ptype='1'");
+			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE ddate = '$date' AND status=/ AND ptype=/");
 			$res = $query->getRow(); 
 			return $res;
 	}
@@ -1152,7 +1152,7 @@ class DailyModel extends Model
 	public function creditorsTotal($date)
 	{
 		    
-			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE ddate = '$date' AND status='1' AND ptype='2'");
+			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE ddate = '$date' AND status=/ AND ptype=/");
 			$res = $query->getRow(); 
 			return $res;
 	}
@@ -1162,7 +1162,7 @@ class DailyModel extends Model
 	{		
 		    $sdate =  $data['sdate']; 
 		    $edate =  $data['edate']; 
-			$query = $this->db->query("SELECT SUM(t1.amount) AS totalAmount, t1.ddate AS ddate FROM payments AS t1 WHERE ddate BETWEEN '$sdate' AND '$edate' AND status='1' GROUP BY t1.ddate");
+			$query = $this->db->query("SELECT SUM(t1.amount) AS totalAmount, t1.ddate AS ddate FROM payments AS t1 WHERE ddate BETWEEN '$sdate' AND '$edate' AND status=/ GROUP BY t1.ddate");
 			$res = $query->getResult(); 
 			return $res;
 	}
@@ -1173,7 +1173,7 @@ class DailyModel extends Model
 		    $sdate =  $data['sdate']; 
 		    $edate =  $data['edate'];   	
 			
-			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE ddate BETWEEN '$sdate' AND '$edate' AND status ='1'");
+			$query = $this->db->query("SELECT SUM(amount) AS totalAmount FROM payments WHERE ddate BETWEEN '$sdate' AND '$edate' AND status =/");
 			$res = $query->getRow(); 
 			return $res;
 	}
@@ -1182,7 +1182,7 @@ class DailyModel extends Model
 	//Get sales reports day by day
 	public function dailySales($sdate, $edate, $slocation)
 	{		
-		    //echo $sdate.'|'.$edate.'|'.$slocation; exit;
+		    //echo $sdate./.$edate./.$slocation; exit;
 			$query = $this->db->query("SELECT SUM(scash) AS totalCash, SUM(ncash) AS totalNcash, SUM(scard) AS totalCard, SUM(tsales) AS totalSales, SUM(texpens) AS totaleamount, sdate FROM daily WHERE sdate BETWEEN '$sdate' AND '$edate' AND shop='$slocation' GROUP BY sdate");	
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
@@ -1201,7 +1201,7 @@ class DailyModel extends Model
 	//Get expenses type by given dates
 	public function expensesType($sdate, $edate, $shop)
 	{		
-		    //echo $sdate.'|'.$edate.'|'.$slocation; exit;
+		    //echo $sdate./.$edate./.$slocation; exit;
 			$query = $this->db->query("SELECT SUM(t1.sub1) As tsub1, 
 			SUM(t1.sub2) As tsub2, 
 			SUM(t1.sub3) As tsub3, 
@@ -1221,7 +1221,7 @@ class DailyModel extends Model
 	//Calculat the 10 coming days pending cheques 
 	public function displayPending($sdate, $edate)
 	{	
-			$query = $this->db->query("SELECT SUM(t1.amount) AS tamount, t1.ddate AS dates FROM payments AS t1 WHERE ddate BETWEEN '$edate' AND '$sdate' AND t1.status ='1' GROUP BY t1.ddate ORDER BY ddate DESC");
+			$query = $this->db->query("SELECT SUM(t1.amount) AS tamount, t1.ddate AS dates FROM payments AS t1 WHERE ddate BETWEEN '$edate' AND '$sdate' AND t1.status =/ GROUP BY t1.ddate ORDER BY ddate DESC");
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
 			//$data['cat_data'] = $res;
@@ -1230,7 +1230,7 @@ class DailyModel extends Model
 	//Get one month pending for the payments
 	public function pendingPaymentsCharts()
 	{
-			$query = $this->db->query("SELECT SUM(t1.amount) AS tamount, t1.ddate AS dates FROM payments AS t1 WHERE t1.status ='1' AND MONTH(t1.ddate)=MONTH(now()) GROUP BY t1.ddate");
+			$query = $this->db->query("SELECT SUM(t1.amount) AS tamount, t1.ddate AS dates FROM payments AS t1 WHERE t1.status =/ AND MONTH(t1.ddate)=MONTH(now()) GROUP BY t1.ddate");
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
 			//$data['cat_data'] = $res;
@@ -1316,7 +1316,7 @@ class DailyModel extends Model
 	//Pending of one month
 	public function amonthpending()
 	{	
-			$query = $this->db->query("SELECT SUM(t1.amount) AS tamount, t1.ddate AS dates FROM payments AS t1 WHERE MONTH(ddate)=MONTH(CURRENT_DATE()) AND t1.status ='1' GROUP BY t1.ddate ORDER BY ddate DESC");
+			$query = $this->db->query("SELECT SUM(t1.amount) AS tamount, t1.ddate AS dates FROM payments AS t1 WHERE MONTH(ddate)=MONTH(CURRENT_DATE()) AND t1.status =/ GROUP BY t1.ddate ORDER BY ddate DESC");
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
 			//$data['cat_data'] = $res;
@@ -1541,7 +1541,7 @@ class DailyModel extends Model
 	//Get post dated cheques for given supplier
 	public function postDateCheque($dbc)
 	{
-			$query = $this->db->query("SELECT * FROM payments WHERE ptype=1 AND status IN ('1', '10') AND pto=$dbc ORDER BY ddate");
+			$query = $this->db->query("SELECT * FROM payments WHERE ptype=1 AND status IN (/, '10') AND pto=$dbc ORDER BY ddate");
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
 			//$data['cat_data'] = $res;
@@ -1551,7 +1551,7 @@ class DailyModel extends Model
 	//sum of all post dated cheques
 	public function postDateChequeTotal($dbc)
 	{
-			$query = $this->db->query("SELECT SUM(t1.amount) AS tamount FROM payments AS t1 WHERE ptype=1 AND status IN ('1', '10') AND pto=$dbc ORDER BY t1.ddate");
+			$query = $this->db->query("SELECT SUM(t1.amount) AS tamount FROM payments AS t1 WHERE ptype=1 AND status IN (/, '10') AND pto=$dbc ORDER BY t1.ddate");
 			$res = $query->getRow(); 
 			return $res;
 	}

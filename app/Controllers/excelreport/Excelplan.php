@@ -54,7 +54,7 @@ class Excelplan extends BaseController
 			
 			//Glc part Start
 			//Get the daily total sales for the gilasco shop
-			$glcresult = $this->ExcelplanModel->getResult('daily', '2', $sdate, $edate); //echo "<pre />"; print_r($glcresult); exit;
+			$glcresult = $this->ExcelplanModel->getResult('daily', /, $sdate, $edate); //echo "<pre />"; print_r($glcresult); exit;
 			// Start and end dates based on the data
 			$gstartDate = new \DateTime('2024-10-01');	
 			$gendDate = new \DateTime(end($glcresult)['sdate']); 
@@ -78,7 +78,7 @@ class Excelplan extends BaseController
 			$i=222;
 			foreach($glcfresult AS $row)
 			{
-				$ckey='F'.$i; 
+				$ckey=/.$i;
 				$cvalue=$row['tsales'];
 				if($cvalue!=0)
 				{	
@@ -121,7 +121,7 @@ class Excelplan extends BaseController
 			$j=533;
 			foreach($cResult AS $row)
 			{
-				$ckey='I'.$j; 
+				$ckey=/.$j;
 				$cvalue=$row['amount'];
 				if($cvalue!=0)
 				{	
@@ -165,8 +165,8 @@ class Excelplan extends BaseController
 			$k=533;
 			foreach($crResult AS $row)
 			{
-				$ckey='M'.$k; 
-				$lf='L'.$k; 
+				$ckey=/.$k;
+				$lf=/.$k;
 				$cvalue=$row['tamount'];
 				if(isset($row['crno']))
 				{	

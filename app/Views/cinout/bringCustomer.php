@@ -1,4 +1,4 @@
-<form id="form1" method="post" enctype="multipart/form-data" action="<?=base_url('codeigniter/public/bringCustomers')?>">
+<form id="form1" method="post" enctype="multipart/form-data" action="<?=base_url('bringCustomers')?>">
 <div style="margin-left:1%;">
 	<div>
 		<input type="date" name="sdate" id="sdate" value="<?=$sdate?>" style="width:20%; height:30px; text-align:center;">
@@ -13,7 +13,7 @@
 		</select>
 	</div>
 	<div style="margin-bottom:5px;">
-		<input type="submit" name="form1"   style="width:100px;" class="btn btn-primary line" id="search" value="Search" onclick="submitForm('<?=base_url('codeigniter/public/bringCustomers')?>')" />
+		<input type="submit" name="form1"   style="width:100px;" class="btn btn-primary line" id="search" value="Search" onclick="submitForm('<?=base_url('bringCustomers')?>')" />
 	</div>
 </div>
 </form>
@@ -107,7 +107,7 @@
 					<td><?=$row->product?></td>
 					<td><?=$row->invamount?></td>
 					<td>
-						<a title="Edit Record" href="<?=base_url('codeigniter/public/customerView/')?><?=$row->Id?>/0" target="_blankert"><input type="button" name="btn_result"  class="btn btn-primary line" value="View" /></a>
+						<a title="Edit Record" href="<?=base_url('customerView/')?><?=$row->Id?>/0" target="_blankert"><input type="button" name="btn_result"  class="btn btn-primary line" value="View" /></a>
 					</td>
 				</tr>
 			<?php
@@ -121,7 +121,7 @@
 		</tbody>
 	</table>
 	<div class="row" style="margin:15px 15px 15px 1%;;width:40%;">	
-	   <input type="button" value="Generate Excel" name="btn_result" onclick="submitForm('<?=base_url('codeigniter/public/customerExcel')?>')" style="width:200px;" class="btn btn-primary line"></button>
+	   <input type="button" value="Generate Excel" name="btn_result" onclick="submitForm('<?=base_url('customerExcel')?>')" style="width:200px;" class="btn btn-primary line"></button>
 	</div>
 </div>
 </div>

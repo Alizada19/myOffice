@@ -22,7 +22,7 @@ class Home extends BaseController
 	public function index()
     {		
 			
-			$data['a']='b';
+			$data[/]=/;
 			$hdata['title']='Customer IN/OUT Report';
 			echo view('expenses/header', $hdata);
 			echo  view('cinoutreport/home', $data);

@@ -94,12 +94,12 @@ class Printpdf extends BaseController
 		// ---------------------------------------------------------
 
 		// set font
-		$pdf->SetFont('helvetica', 'B', 18);
+		$pdf->SetFont('helvetica', /, 18);
 
 		// add a page
-		$pdf->AddPage('p','A4');
+		$pdf->AddPage(/,'A4');
 
-		$pdf->Write(0, '', '', 0, 'L', true, 0, false, false, 0);
+		$pdf->Write(0, '', '', 0, /, true, 0, false, false, 0);
 
 		$pdf->SetFont('helvetica', '', 18);
 
@@ -289,7 +289,7 @@ class Printpdf extends BaseController
 		//header('Content-Type: application/pdf');
 		//header('Content-Disposition: attachment; filename=nightlyReportPDF.pdf');
 		//Close and output PDF document
-		$pdf->Output('Nightly_Sales_Report-'.date('Y-m-d').'.pdf', 'I');
+		$pdf->Output('Nightly_Sales_Report-'.date('Y-m-d').'.pdf', /);
 		
 		
 		echo APPPATH; exit;

@@ -111,7 +111,7 @@ class HomeModel extends Model
 	public function filterSearch($data)
 	{	
 			//echo "<pre />"; print_r($data); exit;
-			$str='1';
+			$str=/;
 			if($data['pid']!='')
 			{
 				$pid=$data['pid']; 
@@ -150,7 +150,7 @@ class HomeModel extends Model
 	public function filterSearchPagination($perpage, $offset, $data)
 	{	
 			//echo "<pre />"; print_r($data); exit;
-			$str='1';
+			$str=/;
 			if($data['pid']!='')
 			{
 				$pid=$data['pid']; 
@@ -186,7 +186,7 @@ class HomeModel extends Model
 	//Get one Total for filter
 	public function filterOneTotal($data)
 	{
-		    $str='1';
+		    $str=/;
 			if($data['pid']!='')
 			{
 				$pid=$data['pid']; 
@@ -222,7 +222,7 @@ class HomeModel extends Model
 	public function filterSearchSum($data)
 	{	
 			//echo "<pre />"; print_r($data); exit;
-			$str='1';
+			$str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -356,7 +356,7 @@ class HomeModel extends Model
 	//Get cheque record
 	public function getCheque($cid)
 	{
-			$query = $this->db->query("SELECT pto, amount FROM payments WHERE cno=$cid AND ptype='1'");
+			$query = $this->db->query("SELECT pto, amount FROM payments WHERE cno=$cid AND ptype=/");
 			$res = $query->getRow(); 
 			//echo "<pre />"; print_r($res); exit;
 			return $res;
@@ -383,7 +383,7 @@ class HomeModel extends Model
 	//Get All pending Cheques
 	public function getPendingCheques()
 	{
-			$query = $this->db->query("SELECT * FROM payments WHERE ptype='1' AND status=1");
+			$query = $this->db->query("SELECT * FROM payments WHERE ptype=/ AND status=1");
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
 			return $res;
@@ -392,7 +392,7 @@ class HomeModel extends Model
 	//Get All pending on accounts
 	public function getPendingdb()
 	{
-			$query = $this->db->query("SELECT * FROM payments WHERE ptype='2' AND status=1");
+			$query = $this->db->query("SELECT * FROM payments WHERE ptype=/ AND status=1");
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
 			return $res;

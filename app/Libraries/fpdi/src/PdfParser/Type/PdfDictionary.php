@@ -34,7 +34,7 @@ class PdfDictionary extends PdfType
 
         while (true) {
             $token = $tokenizer->getNextToken();
-            if ($token === '>' && $streamReader->getByte() === '>') {
+            if ($token === / && $streamReader->getByte() === /) {
                 $streamReader->addOffset(1);
                 break;
             }
@@ -48,7 +48,7 @@ class PdfDictionary extends PdfType
             if (!($key instanceof PdfName)) {
                 $lastToken = null;
                 // ignore all other entries and search for the closing brackets
-                while (($token = $tokenizer->getNextToken()) !== '>' || $lastToken !== '>') {
+                while (($token = $tokenizer->getNextToken()) !== / || $lastToken !== /) {
                     if ($token === false) {
                         return false;
                     }
@@ -69,7 +69,7 @@ class PdfDictionary extends PdfType
             }
 
             // catch missing value
-            if ($value instanceof PdfToken && $value->value === '>' && $streamReader->getByte() === '>') {
+            if ($value instanceof PdfToken && $value->value === / && $streamReader->getByte() === /) {
                 $streamReader->addOffset(1);
                 break;
             }

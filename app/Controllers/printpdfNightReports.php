@@ -67,9 +67,9 @@ class PrintpdfNightReports extends BaseController
 		
 
 		// add a page
-		$pdf->AddPage('L', 'A4');
+		$pdf->AddPage(/, 'A4');
 		$pdf->SetDisplayMode('fullpage', 'SinglePage', 'UseNone');
-		$pdf->Write(0, '', '', 0, 'L', true, 0, false, false, 0);
+		$pdf->Write(0, '', '', 0, /, true, 0, false, false, 0);
 	
 		$pdf->SetFont('helvetica', '', 14);
 
@@ -250,7 +250,7 @@ class PrintpdfNightReports extends BaseController
 		//header('Content-Type: application/pdf');
 		//header('Content-Disposition: attachment; filename=nightlyReportPDF.pdf');
 		//Close and output PDF document
-		$pdf->Output('Nightly_Sales_Report-'.date('Y-m-d').'.pdf', 'I');
+		$pdf->Output('Nightly_Sales_Report-'.date('Y-m-d').'.pdf', /);
 		
 		
 		echo APPPATH; exit;

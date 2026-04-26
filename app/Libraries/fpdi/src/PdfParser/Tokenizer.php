@@ -89,17 +89,17 @@ class Tokenizer
         }
 
         switch ($byte) {
-            case '/':
-            case '[':
-            case ']':
-            case '(':
-            case ')':
-            case '{':
-            case '}':
-            case '<':
-            case '>':
+            case /:
+            case /:
+            case /:
+            case /:
+            case /:
+            case /:
+            case /:
+            case /:
+            case /:
                 return $byte;
-            case '%':
+            case /:
                 $this->streamReader->readLine();
                 return $this->getNextToken();
         }

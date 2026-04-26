@@ -50,64 +50,64 @@ class Printpdf extends BaseController
 		$pdf->SetFont('Times', '', 10);
 		//Employee Name
 		$pdf->SetXY(41, 71); // Position (X, Y)
-		$pdf->Cell(100, 10, getEmp($rdetails->empId), 0, 1, 'L');
+		$pdf->Cell(100, 10, getEmp($rdetails->empId), 0, 1, /);
 		//Employee Name
 		$pdf->SetXY(41, 77); // Position (X, Y)
 		$depId = getDep2($rdetails->empId);
-		$pdf->Cell(100, 10, getDep($depId), 0, 1, 'L');
+		$pdf->Cell(100, 10, getDep($depId), 0, 1, /);
 		
 		//IC
 		$pdf->SetXY(150, 71); // Position (X, Y)
-		$pdf->Cell(100, 10, getIc($rdetails->empId), 0, 1, 'L');
+		$pdf->Cell(100, 10, getIc($rdetails->empId), 0, 1, /);
 		
 		//For the month of
 		$pdf->SetXY(150, 75); // Position (X, Y)
-		$pdf->Cell(100, 10, date_format(date_create($rdetails->sdate), 'M Y'), 0, 1, 'L');
+		$pdf->Cell(100, 10, date_format(date_create($rdetails->sdate), 'M Y'), 0, 1, /);
 		
 		//Current Date
 		$pdf->SetXY(150, 81); // Position (X, Y)
-		$pdf->Cell(100, 10, date('d-m-Y'), 0, 1, 'L');
+		$pdf->Cell(100, 10, date('d-m-Y'), 0, 1, /);
 		
 		//Basic Salary
 		$pdf->SetXY(65, 92); // Position (X, Y)
-		$pdf->Cell(100, 10, 'RM '.$rdetails->bsalary, 0, 1, 'L');
+		$pdf->Cell(100, 10, 'RM '.$rdetails->bsalary, 0, 1, /);
 		//Over time
 		$pdf->SetXY(65, 97); // Position (X, Y)
-		$pdf->Cell(100, 10, 'RM '.$rdetails->otRm, 0, 1, 'L');
+		$pdf->Cell(100, 10, 'RM '.$rdetails->otRm, 0, 1, /);
 		//Paid off day
 		$pdf->SetXY(65, 102); // Position (X, Y)
-		$pdf->Cell(100, 10, 'RM '.$rdetails->wodRm, 0, 1, 'L');
+		$pdf->Cell(100, 10, 'RM '.$rdetails->wodRm, 0, 1, /);
 		//commission
 		$pdf->SetXY(65, 107); // Position (X, Y)
-		$pdf->Cell(100, 10, 'RM 0.00', 0, 1, 'L');
+		$pdf->Cell(100, 10, 'RM 0.00', 0, 1, /);
 		//Claims
 		$pdf->SetXY(65, 117); // Position (X, Y)
-		$pdf->Cell(100, 10, 'RM '.$rdetails->claims, 0, 1, 'L');
+		$pdf->Cell(100, 10, 'RM '.$rdetails->claims, 0, 1, /);
 		//Public Holiday
 		$pdf->SetXY(65, 127); // Position (X, Y)
-		$pdf->Cell(100, 10, 'RM '.$rdetails->phRm, 0, 1, 'L');
+		$pdf->Cell(100, 10, 'RM '.$rdetails->phRm, 0, 1, /);
 		//Gross Salary
 		$pdf->SetXY(65, 137); // Position (X, Y)
-		$pdf->Cell(100, 10, 'RM '.$rdetails->gSalary, 0, 1, 'L');
+		$pdf->Cell(100, 10, 'RM '.$rdetails->gSalary, 0, 1, /);
 		
 		//Advance
 		$pdf->SetXY(160, 92); // Position (X, Y)
-		$pdf->Cell(100, 10, 'RM '.$rdetails->advance, 0, 1, 'L');
+		$pdf->Cell(100, 10, 'RM '.$rdetails->advance, 0, 1, /);
 		//EPF
 		$pdf->SetXY(160, 97); // Position (X, Y)
-		$pdf->Cell(100, 10, 'RM '.$rdetails->epf, 0, 1, 'L');
+		$pdf->Cell(100, 10, 'RM '.$rdetails->epf, 0, 1, /);
 		//Absent
 		$pdf->SetXY(160, 107); // Position (X, Y)
-		$pdf->Cell(100, 10, 'RM '.$rdetails->abdRm, 0, 1, 'L');
+		$pdf->Cell(100, 10, 'RM '.$rdetails->abdRm, 0, 1, /);
 		//deduction
 		$pdf->SetXY(160, 127); // Position (X, Y)
-		$pdf->Cell(100, 10, 'RM '.$rdetails->deduction, 0, 1, 'L');
+		$pdf->Cell(100, 10, 'RM '.$rdetails->deduction, 0, 1, /);
 		//Net Salary
 		$pdf->SetXY(160, 137); // Position (X, Y)
-		$pdf->Cell(100, 10, 'RM '.$rdetails->netSalary, 0, 1, 'L');
+		$pdf->Cell(100, 10, 'RM '.$rdetails->netSalary, 0, 1, /);
 		
 		// Output the final PDF
-		$pdf->Output(getEmp($rdetails->empId).'-'.date_format(date_create($rdetails->sdate), 'F Y').'.pdf', 'D'); // Display in browser
+		$pdf->Output(getEmp($rdetails->empId)./.date_format(date_create($rdetails->sdate), 'F Y').'.pdf', /); // Display in browser
 		EXIT;
 		
     }
@@ -123,9 +123,9 @@ class MYPDF extends TCPDF {
 	public function Header() {
 		// Logo
 		//$image_file = K_PATH_IMAGES.'tamay.jpg'; 
-		//$this->Image($image_file, 10, 10, 15, '', 'JPG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+		//$this->Image($image_file, 10, 10, 15, '', 'JPG', '', /, false, 300, '', false, false, 0, false, false, false);
 		// Set font
-		$this->SetFont('helvetica', 'B', 10);
+		$this->SetFont('helvetica', /, 10);
 		// set cell padding
 		//$this->setCellPaddings(1, 1, 1, 1);
 
@@ -136,27 +136,27 @@ class MYPDF extends TCPDF {
 		//$this->SetFillColor(255, 255, 127);
 		// Title
 		// Multicell test
-		//$this->MultiCell(55, 5, 'dfadfafda dfadfafda dfadfadf dfadfadf dfadf', 0, 'L', 0, 1, '', '', true);
+		//$this->MultiCell(55, 5, 'dfadfafda dfadfafda dfadfadf dfadfadf dfadf', 0, /, 0, 1, '', '', true);
 		if ($this->page == 1) 
 		{
 			$image_file = K_PATH_IMAGES.'tamay.jpg';
-			$this->Image($image_file, 15, 15, 15, '', 'JPG', '', 'C', false, 300, 'C', false, false, 0, false, false, false);
+			$this->Image($image_file, 15, 15, 15, '', 'JPG', '', /, false, 300, /, false, false, 0, false, false, false);
 			$this->SetMargins(PDF_MARGIN_LEFT, PDF_MARGIN_TOP+5, PDF_MARGIN_RIGHT);
-			$this->Cell(55, 7, 'TAMAY', 0, 'L', 1, 0, '', '', true);
+			$this->Cell(55, 7, 'TAMAY', 0, /, 1, 0, '', '', true);
 			$this->SetFont('helvetica', '', 10);
-			$this->Cell(55, 7, 'Unit 12-02, Fahrenheit 88, No 179,', 0, 'L', 1, 0, '', '', true);
-			$this->Cell(55, 7, 'Jalan Bukit Bintang, Kuala Lumpur', 0, 'L', 1, 0, '', '', true);
+			$this->Cell(55, 7, 'Unit 12-02, Fahrenheit 88, No 179,', 0, /, 1, 0, '', '', true);
+			$this->Cell(55, 7, 'Jalan Bukit Bintang, Kuala Lumpur', 0, /, 1, 0, '', '', true);
 			$this->SetFont('helvetica', '', 10);
-			$this->Cell(55, 7, '+60 32142 1197', 0, 'L', 1, 0, '', '', true);
-			$this->SetFont('helvetica', 'B', 10);
+			$this->Cell(55, 7, '+60 32142 1197', 0, /, 1, 0, '', '', true);
+			$this->SetFont('helvetica', /, 10);
 			$this->setCellMargins(1, 1, 1, 1);
-			//$this->Cell(55, 7, 'STATEMENT OF ACCOUNT (OUTSTANDING)',0, false, 'L', 0, '', 0, false, '', '');
+			//$this->Cell(55, 7, 'STATEMENT OF ACCOUNT (OUTSTANDING)',0, false, /, 0, '', 0, false, '', '');
 			//$this->SetFont('helvetica', '', 12);
 			
 		}
-	    //$this->Cell(55, 7, 'uuuuuuuuu', 0, 'L', 0, 0, '', '', true);
-	    //$this->Cell(55, 7, 'uuuuuuuuu', 0, 'L', 0, 0, '', '', true);
-	    //$this->Cell(270, 7, 'yyyyyyyyyyyyy', 0, 1, 'R', 0, '', '', '');
+	    //$this->Cell(55, 7, 'uuuuuuuuu', 0, /, 0, 0, '', '', true);
+	    //$this->Cell(55, 7, 'uuuuuuuuu', 0, /, 0, 0, '', '', true);
+	    //$this->Cell(270, 7, 'yyyyyyyyyyyyy', 0, 1, /, 0, '', '', '');
 		
 	}
 
@@ -165,9 +165,9 @@ class MYPDF extends TCPDF {
 		// Position at 15 mm from bottom
 		$this->SetY(-15);
 		// Set font
-		$this->SetFont('helvetica', 'I', 8);
+		$this->SetFont('helvetica', /, 8);
 		// Page number
-		$this->Cell(0, 10, 'Page '.$this->getAliasNumPage().'/'.$this->getAliasNbPages(), 0, false, 'C', 0, '', 0, false, 'T', 'M');
+		$this->Cell(0, 10, 'Page '.$this->getAliasNumPage()./.$this->getAliasNbPages(), 0, false, /, 0, '', 0, false, /, /);
 	}
 	
 	

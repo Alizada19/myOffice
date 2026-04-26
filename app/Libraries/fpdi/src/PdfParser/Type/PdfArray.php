@@ -33,7 +33,7 @@ class PdfArray extends PdfType
         $result = [];
 
         // Recurse into this function until we reach the end of the array.
-        while (($token = $tokenizer->getNextToken()) !== ']') {
+        while (($token = $tokenizer->getNextToken()) !== /) {
             if ($token === false || ($value = $parser->readValue($token)) === false) {
                 return false;
             }

@@ -3,8 +3,8 @@
 <head>
 	<meta charset="utf-8">
 	<title>Nightly Sales Report For All Shops</title>
-    <link href="<?=base_url('codeigniter/public/')?>css/bootstrap.min.css" rel="stylesheet" />
-	<script type="text/javascript" src="<?=base_url('codeigniter/public/')?>js/jq.js"></script>
+    <link href="<?=base_url()?>css/bootstrap.min.css" rel="stylesheet" />
+	<script type="text/javascript" src="<?=base_url()?>js/jq.js"></script>
 	<style type="text/css">
 
 	table, th, td {
@@ -53,7 +53,7 @@
 			}
 			?>
 			<tr style="">
-				<td align="center" colspan='2' style="width:10%;background-color:#b3d7ff87;">Total:</td>
+				<td align="center" colspan=/ style="width:10%;background-color:#b3d7ff87;">Total:</td>
 				<td align="center" style="width:10%;background-color:#b3d7ff87;">RM <?=number_format($sesi->totalSales, 2)?></td>
 				<td align="center" style="width:10%;background-color:#b3d7ff87;">RM <?=number_format($sesi->totalCard, 2)?></td>
 				<td align="center" style="width:10%;background-color:#b3d7ff87;">RM <?=number_format($sesi->totalCash, 2)?></td>
@@ -91,7 +91,7 @@
 			}
 			?>
 			<tr style="">
-				<td align="center" colspan='2' style="width:10%;background-color:#b3d7ff87;">Total:</td>
+				<td align="center" colspan=/ style="width:10%;background-color:#b3d7ff87;">Total:</td>
 				<td align="center" style="width:10%;background-color:#b3d7ff87;">RM <?=number_format($sesw->totalSales, 2)?></td>
 				<td align="center" style="width:10%;background-color:#b3d7ff87;">RM <?=number_format($sesw->totalCard, 2)?></td>
 				<td align="center" style="width:10%;background-color:#b3d7ff87;">RM <?=number_format($sesw->totalCash, 2)?></td>
@@ -129,7 +129,7 @@
 			}
 			?>
 			<tr style="">
-				<td align="center" colspan='2' style="width:10%;background-color:#b3d7ff87;">Total:</td>
+				<td align="center" colspan=/ style="width:10%;background-color:#b3d7ff87;">Total:</td>
 				<td align="center" style="width:10%;background-color:#b3d7ff87;">RM <?=number_format($sjohoniq->totalSales, 2)?></td>
 				<td align="center" style="width:10%;background-color:#b3d7ff87;">RM <?=number_format($sjohoniq->totalCard, 2)?></td>
 				<td align="center" style="width:10%;background-color:#b3d7ff87;">RM <?=number_format($sjohoniq->totalCash, 2)?></td>
@@ -167,7 +167,7 @@
 			}
 			?>
 			<tr style="">
-				<td align="center" colspan='2' style="width:10%;background-color:#b3d7ff87;">Total:</td>
+				<td align="center" colspan=/ style="width:10%;background-color:#b3d7ff87;">Total:</td>
 				<td align="center" style="width:10%;background-color:#b3d7ff87;">RM <?=number_format($se66a->totalSales, 2)?></td>
 				<td align="center" style="width:10%;background-color:#b3d7ff87;">RM <?=number_format($se66a->totalCard, 2)?></td>
 				<td align="center" style="width:10%;background-color:#b3d7ff87;">RM <?=number_format($se66a->totalCash, 2)?></td>
@@ -178,7 +178,7 @@
 				<td colspan="7" align="center" style="width:100%;background-color:#59b5f7;">TOTAL OF EDEN FRAGRANCE SHOPS</td>
 			</tr>
 			<tr style="">
-				<td align="center" colspan='2' style="width:10%;background-color:#b3d7ff87;">Total:</td>
+				<td align="center" colspan=/ style="width:10%;background-color:#b3d7ff87;">Total:</td>
 				<td align="center" style="width:10%;background-color:#b3d7ff87;">RM <?=number_format($eden->totalSales, 2)?></td>
 				<td align="center" style="width:10%;background-color:#b3d7ff87;">RM <?=number_format($eden->totalCard, 2)?></td>
 				<td align="center" style="width:10%;background-color:#b3d7ff87;">RM <?=number_format($eden->totalCash, 2)?></td>
@@ -216,7 +216,7 @@
 			}
 			?>
 			<tr style="">
-				<td align="center" colspan='2' style="width:10%;background-color:#b3d7ff87;">Total:</td>
+				<td align="center" colspan=/ style="width:10%;background-color:#b3d7ff87;">Total:</td>
 				<td align="center" style="width:10%;background-color:#b3d7ff87;">RM <?=number_format($glcsum->totalSales, 2)?></td>
 				<td align="center" style="width:10%;background-color:#b3d7ff87;">RM <?=number_format($glcsum->totalCard, 2)?></td>
 				<td align="center" style="width:10%;background-color:#b3d7ff87;">RM <?=number_format($glcsum->totalCash, 2)?></td>
@@ -246,7 +246,7 @@
 			</tr>
 		</table>
 		<div class="row" style="margin:5px 5px 5px 0px;width:100%; ;">	
-		   <a style="" title="Update Current Record" href="<?=base_url('codeigniter/public/printpdfsreport/')?><?=$sdate?>/<?=$edate?>/<?=$loc?>" target="_blank"><input type="button"  name="btn_result" style="width:200px;" class="btn btn-primary line" value="Export PDF" /></a>
+		   <a style="" title="Update Current Record" href="<?=base_url('printpdfsreport/')?><?=$sdate?>/<?=$edate?>/<?=$loc?>" target="_blank"><input type="button"  name="btn_result" style="width:200px;" class="btn btn-primary line" value="Export PDF" /></a>
 		</div>
 	</div>
 </div>	

@@ -23,7 +23,7 @@
 		
 		
 </style>
-<form id="reportform" action="<?=base_url('codeigniter/public/customerSave')?>" method="post">
+<form id="reportform" action="<?=base_url('customerSave')?>" method="post">
 <table class="table table-bordered table-hover" style="width:40%;text-align:center;margin-left:30%; margin-right:30%;">
 	<thead>
 		<tr>
@@ -142,7 +142,7 @@
 			<td><?=$row2->product?></td>
 			<td><?=$row2->invamount?></td>
 			<td>
-				<a title="Edit Record" href="<?=base_url('codeigniter/public/customerView/')?><?=$row2->Id?>/0" target="_blankert"><input type="button" name="btn_result"  class="btn btn-primary line" value="View" /></a>
+				<a title="Edit Record" href="<?=base_url('customerView/')?><?=$row2->Id?>/0" target="_blankert"><input type="button" name="btn_result"  class="btn btn-primary line" value="View" /></a>
 			</td>
 		</tr>
 	<?php
