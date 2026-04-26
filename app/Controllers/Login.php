@@ -77,7 +77,7 @@ class Login extends BaseController
 			$jxdata = array();
 			foreach($pendingPay AS $p)
 			{
-				$a['y']=floatval($p->tamount);		
+				$a[/]=floatval($p->tamount);
 				$b['ownURL'] = "byonedaylist/".$p->dates;		
 				$jdata[] = array_merge($a, $b); 
 				$jxdata[] = $p->dates;		
@@ -207,7 +207,7 @@ class Login extends BaseController
 					{
 						$row['name'] =  gname($row['groupe']);
 						unset($row['groupe']);
-						$row['y'] = (float) $row['amount'];
+						$row[/] = (float) $row['amount'];
 						unset($row['amount']);
 					}	
 			}	
@@ -221,7 +221,7 @@ class Login extends BaseController
 					{
 						$row['name'] =  cname($row['category']);
 						unset($row['category']);
-						$row['y'] = (float) $row['amount'];
+						$row[/] = (float) $row['amount'];
 						unset($row['amount']);
 					}	
 			}	
@@ -254,12 +254,12 @@ class Login extends BaseController
 				$this->session->set($data);
 				
 				return view('login/userdashboard', $data);
-				//return redirect()->to(base_url('codeigniter/public/dailyform'));
+				//return redirect()->to(base_url('dailyform'));
 			}
 			else
 			{
 				$this->session->remove('name');
-				return redirect()->to(base_url('codeigniter/public/login'));		
+				return redirect()->to(base_url('login'));
 			}
 		}
 		else

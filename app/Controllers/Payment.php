@@ -110,7 +110,7 @@ class Payment extends BaseController
 
 					if($rid != 0)
 					{	
-							 return redirect()->to(base_url('codeigniter/public/paymentViewc/'.$rid.'/1'.'')); exit;
+							 return redirect()->to(base_url('paymentViewc/'.$rid.'/1/')); exit;
 					}
 					else
 					{
@@ -128,7 +128,7 @@ class Payment extends BaseController
 
 				if($rid != 0)
 				{	
-						 return redirect()->to(base_url('codeigniter/public/paymentViewc/'.$rid.'/1'.'')); exit;
+						 return redirect()->to(base_url('paymentViewc/'.$rid.'/1/')); exit;
 				}
 				else
 				{
@@ -176,7 +176,7 @@ class Payment extends BaseController
 					
 					if($rid != 0)
 					{	
-							 return redirect()->to(base_url('codeigniter/public/paymentViewoc/'.$rid.'/1'.'')); exit;
+							 return redirect()->to(base_url('paymentViewoc/'.$rid.'/1/')); exit;
 					}
 					else
 					{
@@ -224,7 +224,7 @@ class Payment extends BaseController
 				
 				if($rid != 0)
 				{	
-						 return redirect()->to(base_url('codeigniter/public/paymentun/'.$rid.'/1'.'')); exit;
+						 return redirect()->to(base_url('paymentun/'.$rid.'/1/')); exit;
 				}
 				else
 				{
@@ -299,40 +299,40 @@ class Payment extends BaseController
 		 $str='';
 		 if($query->ptype == 1)
 		 {
-			$str.="<option value='1' selected>Cheque</option>";
-			$str.="<option value='2' >Online/Cash</option>";
+			$str.="<option value=/ selected>Cheque</option>";
+			$str.="<option value=/ >Online/Cash</option>";
 		 }
 		 else if($query->ptype == 2)
 		 {
-			$str.="<option value='1'>Cheque</option>";
-			$str.="<option value='2' selected>Online/Cash</option>";
+			$str.="<option value=/>Cheque</option>";
+			$str.="<option value=/ selected>Online/Cash</option>";
 		 }
 		 
 		 //select the payment status
 		 $pstr='';
 		 if($query->status == 1)
 		 {
-			$pstr.="<option value='1' selected>Pending</option>";
-			$pstr.="<option value='2' >Paid</option>";
-			$pstr.="<option value='3' >Conceld</option>";
+			$pstr.="<option value=/ selected>Pending</option>";
+			$pstr.="<option value=/ >Paid</option>";
+			$pstr.="<option value=/ >Conceld</option>";
 		 }
 		 else if($query->status == 2)
 		 {
-			$pstr.="<option value='1'>Pending</option>";
-			$pstr.="<option value='2' selected>Paid</option>";
-			$pstr.="<option value='3'>Conceld</option>";
+			$pstr.="<option value=/>Pending</option>";
+			$pstr.="<option value=/ selected>Paid</option>";
+			$pstr.="<option value=/>Conceld</option>";
 		 }
 		 else if($query->status == 3)
 		 {
-			$pstr.="<option value='1'>Pending</option>";
-			$pstr.="<option value='2'>Paid</option>";
-			$pstr.="<option value='3' selected>Conceld</option>";
+			$pstr.="<option value=/>Pending</option>";
+			$pstr.="<option value=/>Paid</option>";
+			$pstr.="<option value=/ selected>Conceld</option>";
 		 }
 		 else if($query->status == 10)
 		 {
-			$pstr.="<option value='1'>Pending</option>";
-			$pstr.="<option value='2'>Paid</option>";
-			$pstr.="<option value='3'>Conceld</option>";
+			$pstr.="<option value=/>Pending</option>";
+			$pstr.="<option value=/>Paid</option>";
+			$pstr.="<option value=/>Conceld</option>";
 			$pstr.="<option value='10' selected>Not Issued</option>";
 		 }
 		 //Bring and select banks
@@ -396,46 +396,46 @@ class Payment extends BaseController
 		 $str='';
 		 if($query->ptype == 1)
 		 {
-			$str.="<option value='1' selected>Cheque</option>";
-			$str.="<option value='2' >Online/Cash</option>";
+			$str.="<option value=/ selected>Cheque</option>";
+			$str.="<option value=/ >Online/Cash</option>";
 		 }
 		 else if($query->ptype == 2)
 		 {
-			$str.="<option value='1'>Cheque</option>";
-			$str.="<option value='2' selected>Online/Cash</option>";
+			$str.="<option value=/>Cheque</option>";
+			$str.="<option value=/ selected>Online/Cash</option>";
 		 }
 			
 		//select the payment status
 		 $pstr='';
 		 if($query->status == 1)
 		 {
-			$pstr.="<option value='1' selected>Pending</option>";
-			$pstr.="<option value='2' >Paid</option>";
-			$pstr.="<option value='3'>Conceld</option>";
+			$pstr.="<option value=/ selected>Pending</option>";
+			$pstr.="<option value=/ >Paid</option>";
+			$pstr.="<option value=/>Conceld</option>";
 		 }
 		 else if($query->status == 2)
 		 {
-			$pstr.="<option value='1'>Pending</option>";
-			$pstr.="<option value='2' selected>Paid</option>";
-			$pstr.="<option value='3'>Conceld</option>";
+			$pstr.="<option value=/>Pending</option>";
+			$pstr.="<option value=/ selected>Paid</option>";
+			$pstr.="<option value=/>Conceld</option>";
 		 }	
 		 else if($query->status == 3)
 		 {
-			$pstr.="<option value='1'>Pending</option>";
-			$pstr.="<option value='2'>Paid</option>";
-			$pstr.="<option value='3' selected>Conceld</option>";
+			$pstr.="<option value=/>Pending</option>";
+			$pstr.="<option value=/>Paid</option>";
+			$pstr.="<option value=/ selected>Conceld</option>";
 		 }	
 		 //select type of transfer OT/Cash
 		 /*$ocstr='';
 		 if($query->oc == 1)
 		 {
-			$ocstr.="<option value='1' selected>OT (Online Transfer)</option>";
-			$ocstr.="<option value='2' >Cash</option>";
+			$ocstr.="<option value=/ selected>OT (Online Transfer)</option>";
+			$ocstr.="<option value=/ >Cash</option>";
 		 }
 		 else
 		 {
-			$ocstr.="<option value='1' >OT (Online Transfer)</option>";
-			$ocstr.="<option value='2' selected>Cash</option>";
+			$ocstr.="<option value=/ >OT (Online Transfer)</option>";
+			$ocstr.="<option value=/ selected>Cash</option>";
 		 }	*/	
 		 
 		 //display Pay to creditors and debtors 
@@ -515,7 +515,7 @@ class Payment extends BaseController
 					$up = $this->DailyModel->gupdate($data,$rid, 'payments'); 
 					if($up != 0)
 					{	
-							 return redirect()->to(base_url('codeigniter/public/paymentViewc/'.$rid.'/1'.'')); 
+							 return redirect()->to(base_url('paymentViewc/'.$rid.'/1/'));
 					}
 					else
 					{
@@ -532,7 +532,7 @@ class Payment extends BaseController
 					$up = $this->DailyModel->gupdate($data,$rid, 'payments'); 
 					if($up != 0)
 					{	
-							 return redirect()->to(base_url('codeigniter/public/paymentViewc/'.$rid.'/1'.'')); 
+							 return redirect()->to(base_url('paymentViewc/'.$rid.'/1/'));
 					}
 					else
 					{
@@ -582,7 +582,7 @@ class Payment extends BaseController
 					$up = $this->DailyModel->gupdate($data,$rid, 'payments'); 
 					if($up != 0)
 					{	
-							 return redirect()->to(base_url('codeigniter/public/paymentViewoc/'.$rid.'/1'.''));
+							 return redirect()->to(base_url('paymentViewoc/'.$rid.'/1/'));
 					}
 					else
 					{
@@ -647,7 +647,7 @@ class Payment extends BaseController
 				$up = $this->DailyModel->gupdate($data,$rid, 'payments'); 
 				if($up != 0)
 				{	
-						 return redirect()->to(base_url('codeigniter/public/paymentun/'.$rid.'/1'.''));
+						 return redirect()->to(base_url('paymentun/'.$rid.'/1/'));
 				}
 				else
 				{
@@ -695,13 +695,13 @@ class Payment extends BaseController
 		 $pstr='';
 		 if($query->status == 1)
 		 {
-			$pstr.="<option value='1' selected>Pending</option>";
-			$pstr.="<option value='4' >Unscheduled</option>";
+			$pstr.="<option value=/ selected>Pending</option>";
+			$pstr.="<option value=/ >Unscheduled</option>";
 		 }
 		 else if($query->status == 4)
 		 {
-			$pstr.="<option value='1'>Pending</option>";
-			$pstr.="<option value='4' selected>Unscheduled</option>";
+			$pstr.="<option value=/>Pending</option>";
+			$pstr.="<option value=/ selected>Unscheduled</option>";
 		 }		 
 		 //display Pay to creditors and debtors 
 		 $dcquery = $db->query("SELECT * FROM debtorcreditor");
@@ -800,40 +800,40 @@ class Payment extends BaseController
 		 $str='';
 		 if($query->ptype == 1)
 		 {
-			$str.="<option value='1' selected>Cheque</option>";
-			$str.="<option value='2' >Online/Cash</option>";
+			$str.="<option value=/ selected>Cheque</option>";
+			$str.="<option value=/ >Online/Cash</option>";
 		 }
 		 else if($query->ptype == 2)
 		 {
-			$str.="<option value='1'>Cheque</option>";
-			$str.="<option value='2' selected>Online/Cash</option>";
+			$str.="<option value=/>Cheque</option>";
+			$str.="<option value=/ selected>Online/Cash</option>";
 		 }
 		 
 		 //select the payment status
 		 $pstr='';
 		 if($query->status == 1)
 		 {
-			$pstr.="<option value='1' selected>Pending</option>";
-			$pstr.="<option value='2' >Paid</option>";
-			$pstr.="<option value='3' >Conceld</option>";
+			$pstr.="<option value=/ selected>Pending</option>";
+			$pstr.="<option value=/ >Paid</option>";
+			$pstr.="<option value=/ >Conceld</option>";
 		 }
 		 else if($query->status == 2)
 		 {
-			$pstr.="<option value='1'>Pending</option>";
-			$pstr.="<option value='2' selected>Paid</option>";
-			$pstr.="<option value='3'>Conceld</option>";
+			$pstr.="<option value=/>Pending</option>";
+			$pstr.="<option value=/ selected>Paid</option>";
+			$pstr.="<option value=/>Conceld</option>";
 		 }
 		 else if($query->status == 3)
 		 {
-			$pstr.="<option value='1'>Pending</option>";
-			$pstr.="<option value='2'>Paid</option>";
-			$pstr.="<option value='3' selected>Conceld</option>";
+			$pstr.="<option value=/>Pending</option>";
+			$pstr.="<option value=/>Paid</option>";
+			$pstr.="<option value=/ selected>Conceld</option>";
 		 }
 		 else if($query->status == 10)
 		 {
-			$pstr.="<option value='1'>Pending</option>";
-			$pstr.="<option value='2'>Paid</option>";
-			$pstr.="<option value='3'>Conceld</option>";
+			$pstr.="<option value=/>Pending</option>";
+			$pstr.="<option value=/>Paid</option>";
+			$pstr.="<option value=/>Conceld</option>";
 			$pstr.="<option value='10' selected>Not Issued</option>";
 		 }
 		 //Bring and select banks
@@ -934,7 +934,7 @@ class Payment extends BaseController
 					$up = $this->DailyModel->gupdate($data,$rid, 'payments'); 
 					if($up != 0)
 					{	
-							 return redirect()->to(base_url('codeigniter/public/paymentViewc/'.$rid.'/1'.'')); 
+							 return redirect()->to(base_url('paymentViewc/'.$rid.'/1/'));
 					}
 					else
 					{
@@ -951,7 +951,7 @@ class Payment extends BaseController
 					$up = $this->DailyModel->gupdate($data,$rid, 'payments'); 
 					if($up != 0)
 					{	
-							 return redirect()->to(base_url('codeigniter/public/paymentViewc/'.$rid.'/1'.'')); 
+							 return redirect()->to(base_url('paymentViewc/'.$rid.'/1/'));
 					}
 					else
 					{
@@ -1032,7 +1032,7 @@ class Payment extends BaseController
 			
 			if($rid != 0)
 			{	
-					 return redirect()->to(base_url('codeigniter/public/viewOnaccount/'.$rid.'/1'.'')); exit;
+					 return redirect()->to(base_url('viewOnaccount/'.$rid.'/1/')); exit;
 			}
 			else
 			{
@@ -1088,34 +1088,34 @@ class Payment extends BaseController
 		 $str='';
 		 if($query->ptype == 1)
 		 {
-			$str.="<option value='1' selected>Cheque</option>";
-			$str.="<option value='2' >Online/Cash</option>";
+			$str.="<option value=/ selected>Cheque</option>";
+			$str.="<option value=/ >Online/Cash</option>";
 		 }
 		 else if($query->ptype == 2)
 		 {
-			$str.="<option value='1'>Cheque</option>";
-			$str.="<option value='2' selected>Online/Cash</option>";
+			$str.="<option value=/>Cheque</option>";
+			$str.="<option value=/ selected>Online/Cash</option>";
 		 }
 			
 		//select the payment status
 		 $pstr='';
 		 if($query->status == 1)
 		 {
-			$pstr.="<option value='1' selected>Pending</option>";
-			$pstr.="<option value='2' >Paid</option>";
-			$pstr.="<option value='3'>Conceld</option>";
+			$pstr.="<option value=/ selected>Pending</option>";
+			$pstr.="<option value=/ >Paid</option>";
+			$pstr.="<option value=/>Conceld</option>";
 		 }
 		 else if($query->status == 2)
 		 {
-			$pstr.="<option value='1'>Pending</option>";
-			$pstr.="<option value='2' selected>Paid</option>";
-			$pstr.="<option value='3'>Conceld</option>";
+			$pstr.="<option value=/>Pending</option>";
+			$pstr.="<option value=/ selected>Paid</option>";
+			$pstr.="<option value=/>Conceld</option>";
 		 }	
 		 else if($query->status == 3)
 		 {
-			$pstr.="<option value='1'>Pending</option>";
-			$pstr.="<option value='2'>Paid</option>";
-			$pstr.="<option value='3' selected>Conceld</option>";
+			$pstr.="<option value=/>Pending</option>";
+			$pstr.="<option value=/>Paid</option>";
+			$pstr.="<option value=/ selected>Conceld</option>";
 		 }		
 		 
 		 //display Pay to creditors and debtors 
@@ -1201,7 +1201,7 @@ class Payment extends BaseController
 					$up = $this->DailyModel->gupdate($data,$rid, 'payments'); 
 					if($up != 0)
 					{	
-							 return redirect()->to(base_url('codeigniter/public/paymentViewc/'.$rid.'/1'.'')); 
+							 return redirect()->to(base_url('paymentViewc/'.$rid.'/1/'));
 					}
 					else
 					{
@@ -1218,7 +1218,7 @@ class Payment extends BaseController
 					$up = $this->DailyModel->gupdate($data,$rid, 'payments'); 
 					if($up != 0)
 					{	
-							 return redirect()->to(base_url('codeigniter/public/paymentViewc/'.$rid.'/1'.'')); 
+							 return redirect()->to(base_url('paymentViewc/'.$rid.'/1/'));
 					}
 					else
 					{
@@ -1268,7 +1268,7 @@ class Payment extends BaseController
 					$up = $this->DailyModel->gupdate($data,$rid, 'payments'); 
 					if($up != 0)
 					{	
-							 return redirect()->to(base_url('codeigniter/public/paymentViewoc/'.$rid.'/1'.''));
+							 return redirect()->to(base_url('paymentViewoc/'.$rid.'/1/'));
 					}
 					else
 					{
@@ -1333,7 +1333,7 @@ class Payment extends BaseController
 				$up = $this->DailyModel->gupdate($data,$rid, 'payments'); 
 				if($up != 0)
 				{	
-						 return redirect()->to(base_url('codeigniter/public/paymentun/'.$rid.'/1'.''));
+						 return redirect()->to(base_url('paymentun/'.$rid.'/1/'));
 				}
 				else
 				{

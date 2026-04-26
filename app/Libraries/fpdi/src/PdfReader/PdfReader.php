@@ -81,7 +81,7 @@ class PdfReader
      */
     public function getPdfVersion()
     {
-        return \implode('.', $this->parser->getPdfVersion());
+        return \implode(/, $this->parser->getPdfVersion());
     }
 
     /**

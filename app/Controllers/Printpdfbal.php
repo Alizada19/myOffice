@@ -59,16 +59,16 @@ class Printpdfbal extends BaseController
 		// ---------------------------------------------------------
 	
 		// add a page
-		$pdf->AddPage('P', 'A4');
+		$pdf->AddPage(/, 'A4');
 		$pdf->SetDisplayMode('fullpage', 'SinglePage', 'UseNone');
-		$pdf->Write(0, '', '', 0, 'L', true, 0, false, false, 0);
+		$pdf->Write(0, '', '', 0, /, true, 0, false, false, 0);
 		//Header subparts
-		/*$pdf->Cell(265, 0, 'As on: '.date('d/m/Y'), 0, 1, 'R', 0, 0, '', '');
-		$pdf->SetFont('helvetica', 'B', 12);
-		$pdf->Cell(55, 7, $onerecord->dcnames, 0, 'L', 0, 0, '', '', true);
+		/*$pdf->Cell(265, 0, 'As on: '.date('d/m/Y'), 0, 1, /, 0, 0, '', '');
+		$pdf->SetFont('helvetica', /, 12);
+		$pdf->Cell(55, 7, $onerecord->dcnames, 0, /, 0, 0, '', '', true);
 		$pdf->SetFont('helvetica', '', 12);
-		$pdf->Cell(55, 7, $onerecord->addr, 0, 'L', 0, 0, '', '', true);
-		$pdf->Cell(55, 7, $onerecord->phone, 0, 'L', 0, 0, '', '', true);*/
+		$pdf->Cell(55, 7, $onerecord->addr, 0, /, 0, 0, '', '', true);
+		$pdf->Cell(55, 7, $onerecord->phone, 0, /, 0, 0, '', '', true);*/
 		
 		
 		$pdf->SetFont('helvetica', '', 8);
@@ -99,9 +99,9 @@ class Printpdfbal extends BaseController
 					<td align="center">'.$i.'</td>
 					<td>'.getdbc($res->dbc).'</td>
 					<td>'.dbcType($res->type).'</td>
-					<td>'.'RM '.number_format(round($res->damount, 2), 2).'</td>
-					<td>'.'RM '.number_format(round($res->camount, 2), 2).'</td>
-					<td>'.'RM '.number_format(round($res->damount - $res->camount, 2), 2).'</td>
+					<td>/RM '.number_format(round($res->damount, 2), 2).'</td>
+					<td>/RM '.number_format(round($res->camount, 2), 2).'</td>
+					<td>/RM '.number_format(round($res->damount - $res->camount, 2), 2).'</td>
 				</tr>
 				';
 				$i++;
@@ -109,9 +109,9 @@ class Printpdfbal extends BaseController
 			$tbl .='
 				<tr>
 					<td colspan="3" align="center" style="font-weight:bold;">Total</td>
-					<td colspan="1" style="font-weight:bold;">'.'RM '.number_format(round($total->damount, 2), 2).'</td>
-					<td colspan="1" style="font-weight:bold;">'.'RM '.number_format(round($total->camount, 2), 2).'</td>
-					<td colspan="1" style="font-weight:bold;">'.'RM '.number_format(round($total->damount - $total->camount, 2), 2).'</td>
+					<td colspan="1" style="font-weight:bold;">/RM '.number_format(round($total->damount, 2), 2).'</td>
+					<td colspan="1" style="font-weight:bold;">/RM '.number_format(round($total->camount, 2), 2).'</td>
+					<td colspan="1" style="font-weight:bold;">/RM '.number_format(round($total->damount - $total->camount, 2), 2).'</td>
 
 				</tr>';
 			$tbl .='</table>';
@@ -122,7 +122,7 @@ class Printpdfbal extends BaseController
 		//header('Content-Type: application/pdf');
 		//header('Content-Disposition: attachment; filename=nightlyReportPDF.pdf');
 		//Close and output PDF document
-		$pdf->Output('D/C STATEMENTS-'.date('d-m-Y').'.pdf', 'I');
+		$pdf->Output('D/C STATEMENTS-'.date('d-m-Y').'.pdf', /);
 		
 		
 		echo APPPATH; exit;
@@ -180,16 +180,16 @@ class Printpdfbal extends BaseController
 		// ---------------------------------------------------------
 	
 		// add a page
-		$pdf->AddPage('P', 'A4');
+		$pdf->AddPage(/, 'A4');
 		$pdf->SetDisplayMode('fullpage', 'SinglePage', 'UseNone');
-		$pdf->Write(0, '', '', 0, 'L', true, 0, false, false, 0);
+		$pdf->Write(0, '', '', 0, /, true, 0, false, false, 0);
 		//Header subparts
-		/*$pdf->Cell(265, 0, 'As on: '.date('d/m/Y'), 0, 1, 'R', 0, 0, '', '');
-		$pdf->SetFont('helvetica', 'B', 12);
-		$pdf->Cell(55, 7, $onerecord->dcnames, 0, 'L', 0, 0, '', '', true);
+		/*$pdf->Cell(265, 0, 'As on: '.date('d/m/Y'), 0, 1, /, 0, 0, '', '');
+		$pdf->SetFont('helvetica', /, 12);
+		$pdf->Cell(55, 7, $onerecord->dcnames, 0, /, 0, 0, '', '', true);
 		$pdf->SetFont('helvetica', '', 12);
-		$pdf->Cell(55, 7, $onerecord->addr, 0, 'L', 0, 0, '', '', true);
-		$pdf->Cell(55, 7, $onerecord->phone, 0, 'L', 0, 0, '', '', true);*/
+		$pdf->Cell(55, 7, $onerecord->addr, 0, /, 0, 0, '', '', true);
+		$pdf->Cell(55, 7, $onerecord->phone, 0, /, 0, 0, '', '', true);*/
 		
 		
 		$pdf->SetFont('helvetica', '', 12);
@@ -219,9 +219,9 @@ class Printpdfbal extends BaseController
 					<td align="center">'.$i.'</td>
 					<td>'.getdbc($res->dbc).'</td>
 					<td>'.dbcType($res->type).'</td>
-					<td>'.'RM '.number_format(round($res->damount, 2), 2).'</td>
-					<td>'.'RM '.number_format(round($res->camount, 2), 2).'</td>
-					<td>'.'RM '.number_format(round($res->damount - $res->camount, 2), 2).'</td>
+					<td>/RM '.number_format(round($res->damount, 2), 2).'</td>
+					<td>/RM '.number_format(round($res->camount, 2), 2).'</td>
+					<td>/RM '.number_format(round($res->damount - $res->camount, 2), 2).'</td>
 				</tr>
 				';
 				$i++;
@@ -229,9 +229,9 @@ class Printpdfbal extends BaseController
 			$tbl .='
 				<tr>
 					<td colspan="3" align="center" style="font-weight:bold;">Total</td>
-					<td colspan="1" style="font-weight:bold;">'.'RM '.number_format(round($total->damount, 2), 2).'</td>
-					<td colspan="1" style="font-weight:bold;">'.'RM '.number_format(round($total->camount, 2), 2).'</td>
-					<td colspan="1" style="font-weight:bold;">'.'RM '.number_format(round($total->damount - $total->camount, 2), 2).'</td>
+					<td colspan="1" style="font-weight:bold;">/RM '.number_format(round($total->damount, 2), 2).'</td>
+					<td colspan="1" style="font-weight:bold;">/RM '.number_format(round($total->camount, 2), 2).'</td>
+					<td colspan="1" style="font-weight:bold;">/RM '.number_format(round($total->damount - $total->camount, 2), 2).'</td>
 
 				</tr>';
 			$tbl .='</table>';
@@ -242,7 +242,7 @@ class Printpdfbal extends BaseController
 		//header('Content-Type: application/pdf');
 		//header('Content-Disposition: attachment; filename=nightlyReportPDF.pdf');
 		//Close and output PDF document
-		$pdf->Output('D/C STATEMENTS-'.date('d-m-Y').'.pdf', 'I');
+		$pdf->Output('D/C STATEMENTS-'.date('d-m-Y').'.pdf', /);
 		
 		
 		echo APPPATH; exit;
@@ -258,9 +258,9 @@ class MYPDF extends TCPDF {
 	public function Header() {
 		// Logo
 		//$image_file = K_PATH_IMAGES.'tamay.jpg'; 
-		//$this->Image($image_file, 10, 10, 15, '', 'JPG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+		//$this->Image($image_file, 10, 10, 15, '', 'JPG', '', /, false, 300, '', false, false, 0, false, false, false);
 		// Set font
-		$this->SetFont('helvetica', 'B', 10);
+		$this->SetFont('helvetica', /, 10);
 		// set cell padding
 		//$this->setCellPaddings(1, 1, 1, 1);
 
@@ -271,27 +271,27 @@ class MYPDF extends TCPDF {
 		//$this->SetFillColor(255, 255, 127);
 		// Title
 		// Multicell test
-		//$this->MultiCell(55, 5, 'dfadfafda dfadfafda dfadfadf dfadfadf dfadf', 0, 'L', 0, 1, '', '', true);
+		//$this->MultiCell(55, 5, 'dfadfafda dfadfafda dfadfadf dfadfadf dfadf', 0, /, 0, 1, '', '', true);
 		if ($this->page == 1) 
 		{
 			$image_file = K_PATH_IMAGES.'tamay.jpg';
-			$this->Image($image_file, 15, 15, 15, '', 'JPG', '', 'C', false, 300, 'C', false, false, 0, false, false, false);
+			$this->Image($image_file, 15, 15, 15, '', 'JPG', '', /, false, 300, /, false, false, 0, false, false, false);
 			$this->SetMargins(PDF_MARGIN_LEFT, PDF_MARGIN_TOP+5, PDF_MARGIN_RIGHT);
-			$this->Cell(55, 7, 'TAMAY', 0, 'L', 1, 0, '', '', true);
+			$this->Cell(55, 7, 'TAMAY', 0, /, 1, 0, '', '', true);
 			$this->SetFont('helvetica', '', 10);
-			$this->Cell(55, 7, 'Unit 12-02, Fahrenheit 88, No 179,', 0, 'L', 1, 0, '', '', true);
-			$this->Cell(55, 7, 'Jalan Bukit Bintang, Kuala Lumpur', 0, 'L', 1, 0, '', '', true);
+			$this->Cell(55, 7, 'Unit 12-02, Fahrenheit 88, No 179,', 0, /, 1, 0, '', '', true);
+			$this->Cell(55, 7, 'Jalan Bukit Bintang, Kuala Lumpur', 0, /, 1, 0, '', '', true);
 			$this->SetFont('helvetica', '', 10);
-			$this->Cell(55, 7, '+60 32142 1197', 0, 'L', 1, 0, '', '', true);
-			$this->SetFont('helvetica', 'B', 10);
+			$this->Cell(55, 7, '+60 32142 1197', 0, /, 1, 0, '', '', true);
+			$this->SetFont('helvetica', /, 10);
 			$this->setCellMargins(1, 1, 1, 1);
-			//$this->Cell(55, 7, 'STATEMENT OF ACCOUNT (OUTSTANDING)',0, false, 'L', 0, '', 0, false, '', '');
+			//$this->Cell(55, 7, 'STATEMENT OF ACCOUNT (OUTSTANDING)',0, false, /, 0, '', 0, false, '', '');
 			//$this->SetFont('helvetica', '', 12);
 			
 		}
-	    //$this->Cell(55, 7, 'uuuuuuuuu', 0, 'L', 0, 0, '', '', true);
-	    //$this->Cell(55, 7, 'uuuuuuuuu', 0, 'L', 0, 0, '', '', true);
-	    //$this->Cell(270, 7, 'yyyyyyyyyyyyy', 0, 1, 'R', 0, '', '', '');
+	    //$this->Cell(55, 7, 'uuuuuuuuu', 0, /, 0, 0, '', '', true);
+	    //$this->Cell(55, 7, 'uuuuuuuuu', 0, /, 0, 0, '', '', true);
+	    //$this->Cell(270, 7, 'yyyyyyyyyyyyy', 0, 1, /, 0, '', '', '');
 		
 	}
 
@@ -300,8 +300,8 @@ class MYPDF extends TCPDF {
 		// Position at 15 mm from bottom
 		$this->SetY(-15);
 		// Set font
-		$this->SetFont('helvetica', 'I', 8);
+		$this->SetFont('helvetica', /, 8);
 		// Page number
-		$this->Cell(0, 10, 'Page '.$this->getAliasNumPage().'/'.$this->getAliasNbPages(), 0, false, 'C', 0, '', 0, false, 'T', 'M');
+		$this->Cell(0, 10, 'Page '.$this->getAliasNumPage()./.$this->getAliasNbPages(), 0, false, /, 0, '', 0, false, /, /);
 	}
 }

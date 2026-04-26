@@ -151,7 +151,7 @@ class Fpdi extends \TCPDF
         $out = parent::_getxobjectdict();
 
         foreach ($this->importedPages as $pageData) {
-            $out .= '/' . $pageData['id'] . ' ' . $pageData['objectNumber'] . ' 0 R ';
+            $out .= / . $pageData['id'] . / . $pageData['objectNumber'] . ' 0 R ';
         }
 
         return $out;
@@ -199,7 +199,7 @@ class Fpdi extends \TCPDF
 
             foreach ($data['importedPages'] as $id => $pageKey) {
                 $page = $this->importedPages[$pageKey];
-                $this->xobjects[$xObjectId]['xobjects'][$id] = ['n' => $page['objectNumber']];
+                $this->xobjects[$xObjectId]['xobjects'][$id] = [/ => $page['objectNumber']];
             }
         }
 
@@ -301,7 +301,7 @@ class Fpdi extends \TCPDF
         }
 
         // ensure we have a default value - otherwise TCPDF will set it to 4 throughout
-        $lastAnnotationOpt['f'] = 0;
+        $lastAnnotationOpt[/] = 0;
 
         // values in this dictonary are all direct objects and we don't need to resolve them here again.
         $values = $externalLink['pdfObject']->value;
@@ -312,20 +312,20 @@ class Fpdi extends \TCPDF
                     case 'BS':
                         $value = PdfDictionary::ensure($value);
                         $bs = [];
-                        if (isset($value->value['W'])) {
-                            $bs['w'] = PdfNumeric::ensure($value->value['W'])->value;
+                        if (isset($value->value[/])) {
+                            $bs[/] = PdfNumeric::ensure($value->value[/])->value;
                         }
 
-                        if (isset($value->value['S'])) {
-                            $bs['s'] = PdfName::ensure($value->value['S'])->value;
+                        if (isset($value->value[/])) {
+                            $bs[/] = PdfName::ensure($value->value[/])->value;
                         }
 
-                        if (isset($value->value['D'])) {
+                        if (isset($value->value[/])) {
                             $d = [];
-                            foreach (PdfArray::ensure($value->value['D'])->value as $item) {
+                            foreach (PdfArray::ensure($value->value[/])->value as $item) {
                                 $d[] = PdfNumeric::ensure($item)->value;
                             }
-                            $bs['d'] = $d;
+                            $bs[/] = $d;
                         }
 
                         $lastAnnotationOpt['bs'] = $bs;
@@ -353,18 +353,18 @@ class Fpdi extends \TCPDF
                         $lastAnnotationOpt['border'] = $border;
                         break;
 
-                    case 'C':
+                    case /:
                         $c = [];
                         $colors = PdfArray::ensure(PdfType::resolve($value, $parser))->value;
                         $m = count($colors) === 4 ? 100 : 255;
                         foreach ($colors as $item) {
                             $c[] = PdfNumeric::ensure($item)->value * $m;
                         }
-                        $lastAnnotationOpt['c'] = $c;
+                        $lastAnnotationOpt[/] = $c;
                         break;
 
-                    case 'F':
-                        $lastAnnotationOpt['f'] = $value->value;
+                    case /:
+                        $lastAnnotationOpt[/] = $value->value;
                         break;
 
                     case 'BE':

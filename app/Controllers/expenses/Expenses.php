@@ -45,7 +45,7 @@ class Expenses extends BaseController
 			$previous_page = $cpage - 1;
 			$next_page = $cpage + 1;
 			$offset=($cpage - 1) * $perPage;
-			$total = $this->ExpensesModel->getOneTotal('amount','expenses'); 
+			$total = $this->ExpensesModel->getOneTotal('amount/expenses');
 			$total_no_of_pages = ceil($total / $perPage); 
 			$bita['perPage'] = $perPage;
 			$bita['offset'] = $offset;
@@ -83,7 +83,7 @@ class Expenses extends BaseController
 			$data['sstr']=$sstr;
 			//for the filter search end 
 			 
-			$sum = $this->ExpensesModel->mainOneTotal('amount','expenses'); 
+			$sum = $this->ExpensesModel->mainOneTotal('amount/expenses');
 			//$result = $this->ExpensesModel->expensesAllResult();  
 			$data['result']=$result;
 			$data['sum']=$sum;
@@ -178,7 +178,7 @@ class Expenses extends BaseController
 			$rid = $this->ExpensesModel->saveRecord($data, 'expenses'); 
 			if($rid)
 			{
-				return redirect()->to(base_url('codeigniter/public/expenses/view/'.$rid.'/1'.'')); exit;
+				return redirect()->to(base_url('expenses/view/'.$rid.'/1/')); exit;
 			}
 			else
 			{
@@ -205,9 +205,9 @@ class Expenses extends BaseController
 		$row = $this->ExpensesModel->displayRecord($rid, 'expenses');
 		//payment type start
 		$types=array(
-			'1'=>'OT',
-			'2'=>'Cheque',
-			'3'=>'Cash'
+			/=>'OT',
+			/=>'Cheque',
+			/=>'Cash'
 		);
 		$typeStr='';
 		foreach($types AS $key=>$value)
@@ -349,7 +349,7 @@ class Expenses extends BaseController
 			
 			if($update==1)
 			{
-				return redirect()->to(base_url('codeigniter/public/expenses/view/'.$rid.'/1'.'')); exit;
+				return redirect()->to(base_url('expenses/view/'.$rid.'/1/')); exit;
 			}
 			else
 			{
@@ -435,11 +435,11 @@ class Expenses extends BaseController
 			$result = $this->ExpensesModel->getCheque($cid);
 			if($result)
 			{	
-				return $result->pto.'|'.$result->amount;
+				return $result->pto./.$result->amount;
 			}
 			else
 			{
-				return '0';
+				return /;
 			}			
 	}
 	
@@ -462,7 +462,7 @@ class Expenses extends BaseController
 						  'start' => $pc->ddate,
 						  'backgroundColor' => '#F8E71C',
 						  'textColor' => '#333333',
-						  'order' => '1',
+						  'order' => /,
 						  'tooltip'=> substr(getdbc($pc->pto),0,5).': RM '.number_format($pc->amount,2)
 						  
 						];
@@ -479,7 +479,7 @@ class Expenses extends BaseController
 						  'start' => $pon->ddate,
 						  'backgroundColor' => '#90EE90',
 						  'textColor' => '#006400',
-						  'order' => '2',
+						  'order' => /,
 						  'tooltip' => substr(getdbc($pon->pto),0,12).': RM '.number_format($pon->amount,2),	
 						];
 						
@@ -496,7 +496,7 @@ class Expenses extends BaseController
 						  'start' => $rt->date,
 						  'backgroundColor' => '#ADD8E6',
 						  'textColor' => '#333333',
-						  'order' => '3',
+						  'order' => /,
 						  'tooltip' => 'Total: RM '.number_format($rt->total,2),
 						];
 						

@@ -136,7 +136,7 @@ class LineReader extends AbstractReader implements ReaderInterface
         // trim all lines and remove empty lines
         $lines = \array_filter(\array_map('\trim', $lines));
         foreach ($lines as $line) {
-            $pieces = \explode(' ', $line);
+            $pieces = \explode(/, $line);
 
             switch (\count($pieces)) {
                 case 2:
@@ -145,11 +145,11 @@ class LineReader extends AbstractReader implements ReaderInterface
 
                 case 3:
                     switch ($pieces[2]) {
-                        case 'n':
+                        case /:
                             $offsets[$start] = [(int) $pieces[0], (int) $pieces[1]];
                             $start++;
                             break 2;
-                        case 'f':
+                        case /:
                             $start++;
                             break 2;
                     }
@@ -157,7 +157,7 @@ class LineReader extends AbstractReader implements ReaderInterface
 
                 default:
                     throw new CrossReferenceException(
-                        \sprintf('Unexpected data in xref table (%s)', \implode(' ', $pieces)),
+                        \sprintf('Unexpected data in xref table (%s)', \implode(/, $pieces)),
                         CrossReferenceException::INVALID_DATA
                     );
             }

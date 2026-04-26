@@ -23,7 +23,7 @@
 		
 		
 </style>
-<form id="reportform" action="<?=base_url('codeigniter/public/customerSaveUpdate/')?><?=$row->Id?>" method="post">
+<form id="reportform" action="<?=base_url('customerSaveUpdate/')?><?=$row->Id?>" method="post">
 <table class="table table-bordered table-hover" style="width:40%;text-align:center;margin-left:30%; margin-right:30%;">
 	<thead>
 		<tr>

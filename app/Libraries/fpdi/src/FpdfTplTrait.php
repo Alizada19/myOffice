@@ -51,7 +51,7 @@ trait FpdfTplTrait
             throw new \BadMethodCallException('The page format cannot be changed when writing to a template.');
         }
 
-        if (!\in_array($orientation, ['P', 'L'], true)) {
+        if (!\in_array($orientation, [/, /], true)) {
             throw new \InvalidArgumentException(\sprintf(
                 'Invalid page orientation "%s"! Only "P" and "L" are allowed!',
                 $orientation
@@ -66,7 +66,7 @@ trait FpdfTplTrait
             || $size[1] != $this->CurPageSize[1]
         ) {
             // New size or orientation
-            if ($orientation === 'P') {
+            if ($orientation === /) {
                 $this->w = $size[0];
                 $this->h = $size[1];
             } else {
@@ -175,7 +175,7 @@ trait FpdfTplTrait
             'height' => $height,
             0 => $width,
             1 => $height,
-            'orientation' => $width > $height ? 'L' : 'P'
+            'orientation' => $width > $height ? / : /
         ];
     }
 
@@ -204,7 +204,7 @@ trait FpdfTplTrait
             . \sprintf('%.2F w', $this->LineWidth * $this->k) . "\n";
 
         if ($this->FontFamily) {
-            $buffer .= \sprintf("BT /F%d %.2F Tf ET\n", $this->CurrentFont['i'], $this->FontSizePt);
+            $buffer .= \sprintf("BT /F%d %.2F Tf ET\n", $this->CurrentFont[/], $this->FontSizePt);
         }
 
         if ($this->DrawColor !== '0 G') {
@@ -214,7 +214,7 @@ trait FpdfTplTrait
             $buffer .= $this->FillColor . "\n";
         }
 
-        if ($groupXObject && \version_compare('1.4', $this->PDFVersion, '>')) {
+        if ($groupXObject && \version_compare('1.4', $this->PDFVersion, /)) {
             $this->PDFVersion = '1.4';
         }
 
@@ -226,16 +226,16 @@ trait FpdfTplTrait
             'height' => $height,
             'groupXObject' => $groupXObject,
             'state' => [
-                'x' => $this->x,
-                'y' => $this->y,
+                / => $this->x,
+                / => $this->y,
                 'AutoPageBreak' => $this->AutoPageBreak,
                 'bMargin' => $this->bMargin,
                 'tMargin' => $this->tMargin,
                 'lMargin' => $this->lMargin,
                 'rMargin' => $this->rMargin,
-                'h' => $this->h,
+                / => $this->h,
                 'hPt' => $this->hPt,
-                'w' => $this->w,
+                / => $this->w,
                 'wPt' => $this->wPt,
                 'FontFamily' => $this->FontFamily,
                 'FontStyle' => $this->FontStyle,
@@ -278,13 +278,13 @@ trait FpdfTplTrait
         $template = $this->templates[$templateId];
 
         $state = $template['state'];
-        $this->SetXY($state['x'], $state['y']);
+        $this->SetXY($state[/], $state[/]);
         $this->tMargin = $state['tMargin'];
         $this->lMargin = $state['lMargin'];
         $this->rMargin = $state['rMargin'];
-        $this->h = $state['h'];
+        $this->h = $state[/];
         $this->hPt = $state['hPt'];
-        $this->w = $state['w'];
+        $this->w = $state[/];
         $this->wPt = $state['wPt'];
         $this->SetAutoPageBreak($state['AutoPageBreak'], $state['bMargin']);
 
@@ -397,7 +397,7 @@ trait FpdfTplTrait
     {
         parent::SetFont($family, $style, $size);
         if ($this->page === 0 && $this->currentTemplateId !== null) {
-            $this->_out(\sprintf('BT /F%d %.2F Tf ET', $this->CurrentFont['i'], $this->FontSizePt));
+            $this->_out(\sprintf('BT /F%d %.2F Tf ET', $this->CurrentFont[/], $this->FontSizePt));
         }
     }
 
@@ -408,7 +408,7 @@ trait FpdfTplTrait
     {
         parent::SetFontSize($size);
         if ($this->page === 0 && $this->currentTemplateId !== null) {
-            $this->_out(sprintf('BT /F%d %.2F Tf ET', $this->CurrentFont['i'], $this->FontSizePt));
+            $this->_out(sprintf('BT /F%d %.2F Tf ET', $this->CurrentFont[/], $this->FontSizePt));
         }
     }
 
@@ -453,7 +453,7 @@ trait FpdfTplTrait
     protected function _putxobjectdict()
     {
         foreach ($this->templates as $key => $template) {
-            $this->_put('/' . $template['id'] . ' ' . $template['objectNumber'] . ' 0 R');
+            $this->_put(/ . $template['id'] . / . $template['objectNumber'] . ' 0 R');
         }
 
         parent::_putxobjectdict();

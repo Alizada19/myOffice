@@ -26,7 +26,7 @@ class Home extends BaseController
 			$previous_page = $cpage - 1;
 			$next_page = $cpage + 1;
 			$offset=($cpage - 1) * $perPage;
-			$total = $this->HomeModel->getOneTotal('Id','perfumes'); 
+			$total = $this->HomeModel->getOneTotal('Id/perfumes');
 			$total_no_of_pages = ceil($total / $perPage); 
 			$bita['perPage'] = $perPage;
 			$bita['offset'] = $offset;
@@ -128,7 +128,7 @@ class Home extends BaseController
 			{
 				//upload perfume image
 				$this->uploadimage($rid, $pname); 
-				return redirect()->to(base_url('codeigniter/public/perfumes/view/'.$rid.'/1'.'')); exit;
+				return redirect()->to(base_url('perfumes/view/'.$rid.'/1/')); exit;
 			}
 			else
 			{
@@ -160,14 +160,14 @@ class Home extends BaseController
 			$file = $this->request->getFile('pimage');
 			$extension = $file->getExtension();	
 			if ($file->isValid() && !$file->hasMoved()) {
-				$newName = $rid.'-'.$pname.'-1'.'.'.$extension; 
+				$newName = $rid./.$pname.'-1/.'.$extension;
 				$file->move(FCPATH . 'uploads/perfumes/', $newName);
 				
 				// Save the image path to the database (optional)
 				$pimageModel = new \App\Models\PimageModel();
 				$pimageModel->save([
 					'rid' => $rid,
-					'etype' => '1',
+					'etype' => /,
 					'image_path' => 'uploads/perfumes/' . $newName,
 				]);
 
@@ -275,7 +275,7 @@ class Home extends BaseController
 			{   
 				//upload perfume image
 				$this->editImage($rid, $pname); 
-				return redirect()->to(base_url('codeigniter/public/perfumes/view/'.$rid.'/1'.'')); exit;
+				return redirect()->to(base_url('perfumes/view/'.$rid.'/1/')); exit;
 			}
 			else
 			{
@@ -319,7 +319,7 @@ class Home extends BaseController
 					}
 				}
 				// Generate a new file name and move the file
-				$newName = $rid.'-'.$pname.'-V2'.'.'.$extension; 
+				$newName = $rid./.$pname.'-V2/.'.$extension;
 				$file->move(FCPATH . 'uploads/perfumes/', $newName);
 				
 			    
@@ -327,7 +327,7 @@ class Home extends BaseController
 				
 				// Fetch the record with two conditions
 				$record = $imageModel->where('rid', $rid)
-						 ->where('etype', '1')
+						 ->where('etype', /)
 						 ->first(); //echo "<pre />"; print_r($record); exit;
 				if ($record) {
 							// Update the image path
@@ -338,7 +338,7 @@ class Home extends BaseController
 							// insert
 							$data=array(
 								'rid' => $rid,
-								'etype' => '1',
+								'etype' => /,
 								'image_path' => 'uploads/perfumes/' . $newName
 							
 							);
@@ -451,11 +451,11 @@ class Home extends BaseController
 			$result = $this->ExpensesModel->getCheque($cid);
 			if($result)
 			{	
-				return $result->pto.'|'.$result->amount;
+				return $result->pto./.$result->amount;
 			}
 			else
 			{
-				return '0';
+				return /;
 			}			
 	}
 	
@@ -478,7 +478,7 @@ class Home extends BaseController
 						  'start' => $pc->ddate,
 						  'backgroundColor' => '#F8E71C',
 						  'textColor' => '#333333',
-						  'order' => '1',
+						  'order' => /,
 						  'tooltip'=> substr(getdbc($pc->pto),0,5).': RM '.number_format($pc->amount,2)
 						  
 						];
@@ -495,7 +495,7 @@ class Home extends BaseController
 						  'start' => $pon->ddate,
 						  'backgroundColor' => '#90EE90',
 						  'textColor' => '#006400',
-						  'order' => '2',
+						  'order' => /,
 						  'tooltip' => substr(getdbc($pon->pto),0,12).': RM '.number_format($pon->amount,2),	
 						];
 						
@@ -512,7 +512,7 @@ class Home extends BaseController
 						  'start' => $rt->date,
 						  'backgroundColor' => '#ADD8E6',
 						  'textColor' => '#333333',
-						  'order' => '3',
+						  'order' => /,
 						  'tooltip' => 'Total: RM '.number_format($rt->total,2),
 						];
 						

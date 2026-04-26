@@ -23,9 +23,9 @@ class AsciiHex implements FilterInterface
      */
     public function decode($data)
     {
-        $data = \preg_replace('/[^0-9A-Fa-f]/', '', \rtrim($data, '>'));
+        $data = \preg_replace('/[^0-9A-Fa-f]/', '', \rtrim($data, /));
         if ((\strlen($data) % 2) === 1) {
-            $data .= '0';
+            $data .= /;
         }
 
         return \pack('H*', $data);
@@ -42,6 +42,6 @@ class AsciiHex implements FilterInterface
     {
         $t = \unpack('H*', $data);
         return \current($t)
-            . ($leaveEOD ? '' : '>');
+            . ($leaveEOD ? '' : /);
     }
 }

@@ -5,7 +5,7 @@
 	<title>Tamay</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-	<link rel="stylesheet" href="<?=base_url('codeigniter/public/')?>css/w3school.css">
+	<link rel="stylesheet" href="<?=base_url()?>css/w3school.css">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 	<style>
         .custom-table {
@@ -44,60 +44,60 @@
 <div class="w3-sidebar w3-bar-block w3-card w3-animate-left" style="display:none" id="mySidebar">
   <button class="w3-bar-item w3-button w3-large" onclick="w3_close()">Close &times;</button>
   
-  <a href="<?=base_url('codeigniter/public/').'dailyform/'?>" class="w3-bar-item w3-button">Add Report</a>
+  <a href="<?=base_url().'dailyform/'?>" class="w3-bar-item w3-button">Add Report</a>
   <?php 
   if($this->session->get('myRole') == 1)
   {
    ?>
-  <a href="<?=base_url('codeigniter/public/').'payment'?>" class="w3-bar-item w3-button">Add Payments</a>
+  <a href="<?=base_url().'payment'?>" class="w3-bar-item w3-button">Add Payments</a>
   <?php  } ?>
   <?php 
   if($this->session->get('myRole') == 1)
   {
    ?>
-  <a href="<?=base_url('codeigniter/public/').'debtorcreditor/2'?>" class="w3-bar-item w3-button">Add Debtor/Creditor</a>
+  <a href="<?=base_url().'debtorcreditor/2'?>" class="w3-bar-item w3-button">Add Debtor/Creditor</a>
   <?php  } ?>
   <?php 
   if($this->session->get('myRole') == 1)
   {
    ?>
-  <a href="<?=base_url('codeigniter/public/').'nightlyreport/'?>" class="w3-bar-item w3-button">Today's Report</a>
+  <a href="<?=base_url().'nightlyreport/'?>" class="w3-bar-item w3-button">Today's Report</a>
   <?php  } ?>
   <?php 
   if($this->session->get('myRole') == 1)
   {
    ?>
-  <a href="<?=base_url('codeigniter/public/').'sreport/'?>" class="w3-bar-item w3-button">Search Reports</a>
+  <a href="<?=base_url().'sreport/'?>" class="w3-bar-item w3-button">Search Reports</a>
   <?php  } ?>
   <?php 
   if($this->session->get('myRole') == 1)
   {
    ?>
-  <a href="<?=base_url('codeigniter/public/').'chequereports/'?>" class="w3-bar-item w3-button">Cheque Reports</a>
+  <a href="<?=base_url().'chequereports/'?>" class="w3-bar-item w3-button">Cheque Reports</a>
   <?php  } ?>
   <?php 
   if($this->session->get('myRole') == 1)
   {
    ?>
-  <a href="<?=base_url('codeigniter/public/').'ocashreports/'?>" class="w3-bar-item w3-button">OT /Cash Reports</a>
+  <a href="<?=base_url().'ocashreports/'?>" class="w3-bar-item w3-button">OT /Cash Reports</a>
   <?php  } ?>
   <?php 
   if($this->session->get('myRole') == 1)
   {
    ?>
-  <a href="<?=base_url('codeigniter/public/').'apayments/'?>" class="w3-bar-item w3-button">Payment Reports</a>
+  <a href="<?=base_url().'apayments/'?>" class="w3-bar-item w3-button">Payment Reports</a>
   <?php  } ?>
   <?php 
   if($this->session->get('myRole') == 1)
   {
    ?>
-  <a href="<?=base_url('codeigniter/public/').'supReports/'?>" class="w3-bar-item w3-button">Reports by Suppliers</a>
+  <a href="<?=base_url().'supReports/'?>" class="w3-bar-item w3-button">Reports by Suppliers</a>
   <?php  } ?>
   <?php 
   if($this->session->get('myRole') == 1)
   {
    ?>
-  <a href="<?=base_url('codeigniter/public/').'pendingChequesCharts'?>" class="w3-bar-item w3-button">Pending Cheques for coming 30 days.</a>
+  <a href="<?=base_url().'pendingChequesCharts'?>" class="w3-bar-item w3-button">Pending Cheques for coming 30 days.</a>
   <?php  } ?>
 </div>
 
@@ -109,7 +109,7 @@
 		<h6>Username: <?=$sname?> </h6>
 		</div>
 		<div style="display:inline-block; margin-top:0px; font-size:20px; float:right;">
-			<h6><a href="<?=base_url('codeigniter/public/login')?>" title="Logout" style="text-decoration:none;color: inherit;">Logout</a></h6>
+			<h6><a href="<?=base_url('login')?>" title="Logout" style="text-decoration:none;color: inherit;">Logout</a></h6>
 		</div>
 		
 	</div>
@@ -118,7 +118,7 @@
 </div>
 <div style="margin:5px 5px -30px 5px;">
 	<div style="display:inline-block;float:left;width:40%;">
-		<img src="<?=base_url('codeigniter/public/')?>images/republic.png" style="width:90px; height:90px;" alt="Groom">
+		<img src="<?=base_url()?>images/republic.png" style="width:90px; height:90px;" alt="Groom">
 		<button id="openNav" class="w3-button w3-teal w3-xlarge" onclick="w3_open()">&#9776;</button>
 	</div>
 	<div style="display:inline-block; text-align:center;font-weight:bold;font-size:20px;">

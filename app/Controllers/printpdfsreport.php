@@ -89,9 +89,9 @@ class Printpdfsreport extends BaseController
 		// ---------------------------------------------------------
 
 		// add a page
-		$pdf->AddPage('P', 'A4');
+		$pdf->AddPage(/, 'A4');
 
-		$pdf->Write(0, '', '', 0, 'L', true, 0, false, false, 0);
+		$pdf->Write(0, '', '', 0, /, true, 0, false, false, 0);
 
 		$pdf->SetFont('helvetica', 'sans-serif', 8);
 
@@ -102,7 +102,7 @@ class Printpdfsreport extends BaseController
 		 {		
 			 $text = '<div style="text-align:center;font-size:25;">SHOP SALES REPORT</div>
 				<div style="text-align: center;">
-					DATE: '.date_format(date_create($sdate), 'd/m/Y').'-'.date_format(date_create($edate), 'd/m/Y').'
+					DATE: '.date_format(date_create($sdate), 'd/m/Y')./.date_format(date_create($edate), 'd/m/Y').'
 				</div>
 			';
 			$pdf->writeHTML($text, true, false, true, false, '');
@@ -302,29 +302,29 @@ class Printpdfsreport extends BaseController
 		{
 			//By all day by day REPORTS
 			//1. ESI
-			$resultEsi = $this->DailyModel->dailySales($sdate, $edate, '3');
+			$resultEsi = $this->DailyModel->dailySales($sdate, $edate, /);
 			//2. ESW
-			$resultEsw = $this->DailyModel->dailySales($sdate, $edate, '4');
+			$resultEsw = $this->DailyModel->dailySales($sdate, $edate, /);
 			//3. Johoni-q
-			$resultJohoniq = $this->DailyModel->dailySales($sdate, $edate, '5');
+			$resultJohoniq = $this->DailyModel->dailySales($sdate, $edate, /);
 			//4. E66a
-			$resultE66a = $this->DailyModel->dailySales($sdate, $edate, '6');
+			$resultE66a = $this->DailyModel->dailySales($sdate, $edate, /);
 			//5. GLC
-			$resultGlc = $this->DailyModel->dailySales($sdate, $edate, '2');
+			$resultGlc = $this->DailyModel->dailySales($sdate, $edate, /);
 			//All shops
 			$allshops = $this->DailyModel->allshops($data);
 			//All Eden shops by given date ranges
 			$eden = $this->DailyModel->eden($data);
 			//sum of esi shop
-			$sesi = $this->DailyModel->sumofgivenshops($sdate, $edate, '3'); //echo "<pre />"; print_r($glcsum); exit;
+			$sesi = $this->DailyModel->sumofgivenshops($sdate, $edate, /); //echo "<pre />"; print_r($glcsum); exit;
 			//sum of esw shop
-			$sesw = $this->DailyModel->sumofgivenshops($sdate, $edate, '4'); //echo "<pre />"; print_r($glcsum); exit;
+			$sesw = $this->DailyModel->sumofgivenshops($sdate, $edate, /); //echo "<pre />"; print_r($glcsum); exit;
 			//sum of johoni-q shop
-			$sjohoniq = $this->DailyModel->sumofgivenshops($sdate, $edate, '5'); //echo "<pre />"; print_r($glcsum); exit;
+			$sjohoniq = $this->DailyModel->sumofgivenshops($sdate, $edate, /); //echo "<pre />"; print_r($glcsum); exit;
 			//sum of se66a shop
-			$se66a = $this->DailyModel->sumofgivenshops($sdate, $edate, '6'); //echo "<pre />"; print_r($glcsum); exit;
+			$se66a = $this->DailyModel->sumofgivenshops($sdate, $edate, /); //echo "<pre />"; print_r($glcsum); exit;
 			//sum of glc shop
-			$glcsum = $this->DailyModel->sumofgivenshops($sdate, $edate, '2'); //echo "<pre />"; print_r($glcsum); exit;
+			$glcsum = $this->DailyModel->sumofgivenshops($sdate, $edate, /); //echo "<pre />"; print_r($glcsum); exit;
 			
 			 if(1)
 			 {		
@@ -580,26 +580,26 @@ class Printpdfsreport extends BaseController
 		{
 			//Get sales report day by day
 			//1. ESI
-			$resultEsi = $this->DailyModel->expensesType($sdate, $edate, '3'); //echo "<pre />"; print_r($resultEsi); exit;
+			$resultEsi = $this->DailyModel->expensesType($sdate, $edate, /); //echo "<pre />"; print_r($resultEsi); exit;
 			//sum of esi shop
-			$sesi = $this->DailyModel->sumofgivenshops($sdate, $edate, '3');
+			$sesi = $this->DailyModel->sumofgivenshops($sdate, $edate, /);
 			//2. ESW
-			$resultEsw = $this->DailyModel->expensesType($sdate, $edate, '4'); //echo "<pre />"; print_r($resultEsi); exit;
+			$resultEsw = $this->DailyModel->expensesType($sdate, $edate, /); //echo "<pre />"; print_r($resultEsi); exit;
 			//sum of esw shop
-			$sesw = $this->DailyModel->sumofgivenshops($sdate, $edate, '4');
+			$sesw = $this->DailyModel->sumofgivenshops($sdate, $edate, /);
 			//3. Johoni-q
-			$johoniq = $this->DailyModel->expensesType($sdate, $edate, '5'); //echo "<pre />"; print_r($resultEsi); exit;
+			$johoniq = $this->DailyModel->expensesType($sdate, $edate, /); //echo "<pre />"; print_r($resultEsi); exit;
 			//sum of JOHONIQ shop
-			$sjohoni = $this->DailyModel->sumofgivenshops($sdate, $edate, '5');
+			$sjohoni = $this->DailyModel->sumofgivenshops($sdate, $edate, /);
 			//4. 66A
-			$r66a = $this->DailyModel->expensesType($sdate, $edate, '6'); //echo "<pre />"; print_r($resultEsi); exit;
+			$r66a = $this->DailyModel->expensesType($sdate, $edate, /); //echo "<pre />"; print_r($resultEsi); exit;
 			//sum of 66A shop
-			$s66a = $this->DailyModel->sumofgivenshops($sdate, $edate, '6');
+			$s66a = $this->DailyModel->sumofgivenshops($sdate, $edate, /);
 			
 			//5. glc
-			$glc = $this->DailyModel->expensesType($sdate, $edate, '2'); //echo "<pre />"; print_r($resultEsi); exit;
+			$glc = $this->DailyModel->expensesType($sdate, $edate, /); //echo "<pre />"; print_r($resultEsi); exit;
 			//sum of glc shop
-			$sglc = $this->DailyModel->sumofgivenshops($sdate, $edate, '2');
+			$sglc = $this->DailyModel->sumofgivenshops($sdate, $edate, /);
 			
 			 if(1)
 			 {		
@@ -1060,7 +1060,7 @@ class Printpdfsreport extends BaseController
 		//header('Content-Type: application/pdf');
 		//header('Content-Disposition: attachment; filename=nightlyReportPDF.pdf');
 		//Close and output PDF document
-		$pdf->Output('SHOP_SALES_REPORT-'.date('Y-m-d').'.pdf', 'I');
+		$pdf->Output('SHOP_SALES_REPORT-'.date('Y-m-d').'.pdf', /);
 		
 		
 		echo APPPATH; exit;

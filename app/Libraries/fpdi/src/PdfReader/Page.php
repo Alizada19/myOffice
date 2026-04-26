@@ -314,12 +314,12 @@ class Page
                     continue;
                 }
 
-                $action = PdfType::resolve(PdfDictionary::get($annotation, 'A'), $this->parser);
+                $action = PdfType::resolve(PdfDictionary::get($annotation, /), $this->parser);
                 if (!$action instanceof PdfDictionary) {
                     continue;
                 }
 
-                $actionType = PdfType::resolve(PdfDictionary::get($action, 'S'), $this->parser);
+                $actionType = PdfType::resolve(PdfDictionary::get($action, /), $this->parser);
                 if (!$actionType instanceof PdfName || $actionType->value !== 'URI') {
                     continue;
                 }
@@ -385,17 +385,17 @@ class Page
 
                 // we remove unsupported/unneeded values here
                 unset(
-                    $annotation->value['P'],
+                    $annotation->value[/],
                     $annotation->value['NM'],
                     $annotation->value['AP'],
                     $annotation->value['AS'],
                     $annotation->value['Type'],
                     $annotation->value['Subtype'],
                     $annotation->value['Rect'],
-                    $annotation->value['A'],
+                    $annotation->value[/],
                     $annotation->value['QuadPoints'],
                     $annotation->value['Rotate'],
-                    $annotation->value['M'],
+                    $annotation->value[/],
                     $annotation->value['StructParent'],
                     $annotation->value['OC']
                 );

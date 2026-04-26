@@ -139,7 +139,7 @@ class Mimes
             'application/x-tar',
             'application/x-gzip-compressed',
         ],
-        'z'     => 'application/x-compress',
+        /     => 'application/x-compress',
         'xhtml' => 'application/xhtml+xml',
         'xht'   => 'application/xhtml+xml',
         'zip'   => [

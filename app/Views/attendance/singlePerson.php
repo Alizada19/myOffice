@@ -41,7 +41,7 @@
 			{
 				$minutes='00';
 			}		
-			$whours = $hours.':'.$minutes;	//worked hours
+			$whours = $hours./.$minutes;	//worked hours
 			
 			//Break	
 			$bdif=strtotime($row['bout'])-strtotime($row['bin']);
@@ -61,8 +61,8 @@
 			{
 				$bminutes='00';
 			}		
-			$btime = $bhours.':'.$bminutes; 
-			//echo $whours.'|'.$nwh; exit;
+			$btime = $bhours./.$bminutes;
+			//echo $whours./.$nwh; exit;
 			$awhrs=strtotime($whours);
 			$nwhrs=strtotime($nwh.':00'); 
 			$lessTime='';
@@ -85,10 +85,10 @@
 					{
 						$omin='00';
 					}		
-					//$oh.':'.$omin;
+					//$oh./.$omin;
 					//$overTimeh +=(int)$oh;
 					//$overTimem +=(int)$omin;
-					//$mixotime = '+ '.$oh.':'.$omin;
+					//$mixotime = '+ '.$oh./.$omin;
 			}
 			else if($awhrs<$nwhrs)
 			{
@@ -108,10 +108,10 @@
 					{
 						$lmin='00';
 					}		
-					$lh.':'.$lmin; 
+					$lh./.$lmin;
 					$overTimeh -=(int)$lh;
 					$overTimem -=(int)$lmin;
-					$mixotime = '- '.$lh.':'.$lmin;
+					$mixotime = '- '.$lh./.$lmin;
 			}
 			
 			$abtime= strtotime($btime); 
@@ -136,7 +136,7 @@
 						{
 							$mbmin='00';
 						}		
-						$morebTime = $mbh.':'.$mbmin;
+						$morebTime = $mbh./.$mbmin;
 			}
 			else if($abtime<$nbtime)
 			{
@@ -156,7 +156,7 @@
 					{
 						$lbmin='00';
 					}		
-					$lessbTime = $lbh.':'.$lbmin;
+					$lessbTime = $lbh./.$lbmin;
 			}
 			//check if btime greather 65 or less than 55
 			$bgcolor=''; 
@@ -259,15 +259,15 @@
 		$overTimem = $overTimem % 60;	
 	}	
 	
-	if($overTimeh=='0')
+	if($overTimeh==/)
 	{
 		$overTimeh='00';
 	}
-	if($overTimem=='0')
+	if($overTimem==/)
 	{
 		$overTimem='00';
 	}		
-	$overTime=$overTimeh.':'.$overTimem;
+	$overTime=$overTimeh./.$overTimem;
 	
 ?>	
 	<tr>

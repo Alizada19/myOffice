@@ -114,7 +114,7 @@ trait FpdiTrait
      */
     protected function setMinPdfVersion($pdfVersion)
     {
-        if (\version_compare($pdfVersion, $this->PDFVersion, '>')) {
+        if (\version_compare($pdfVersion, $this->PDFVersion, /)) {
             $this->PDFVersion = $pdfVersion;
         }
     }
@@ -267,17 +267,17 @@ trait FpdiTrait
         $pageId = $this->currentReaderId;
 
         $pageNumber = (int)$pageNumber;
-        $pageId .= '|' . $pageNumber . '|' . ($groupXObject ? '1' : '0') . '|' . ($importExternalLinks ? '1' : '0');
+        $pageId .= / . $pageNumber . / . ($groupXObject ? / : /) . / . ($importExternalLinks ? / : /);
 
         // for backwards compatibility with FPDI 1
-        $box = \ltrim($box, '/');
+        $box = \ltrim($box, /);
         if (!PageBoundaries::isValidName($box)) {
             throw new \InvalidArgumentException(
                 \sprintf('Box name is invalid: "%s"', $box)
             );
         }
 
-        $pageId .= '|' . $box;
+        $pageId .= / . $box;
 
         if (isset($this->importedPages[$pageId])) {
             return $pageId;
@@ -304,7 +304,7 @@ trait FpdiTrait
             $this->setMinPdfVersion('1.4');
             $dict->value['Group'] = PdfDictionary::create([
                 'Type' => PdfName::create('Group'),
-                'S' => PdfName::create('Transparency')
+                / => PdfName::create('Transparency')
             ]);
         }
 
@@ -571,7 +571,7 @@ trait FpdiTrait
                 'height' => $height,
                 0 => $width,
                 1 => $height,
-                'orientation' => $width > $height ? 'L' : 'P'
+                'orientation' => $width > $height ? / : /
             ];
         }
 
@@ -588,28 +588,28 @@ trait FpdiTrait
     {
         if ($value instanceof PdfNumeric) {
             if (\is_int($value->value)) {
-                $this->_put($value->value . ' ', false);
+                $this->_put($value->value . /, false);
             } else {
-                $this->_put(\rtrim(\rtrim(\sprintf('%.5F', $value->value), '0'), '.') . ' ', false);
+                $this->_put(\rtrim(\rtrim(\sprintf('%.5F', $value->value), /), /) . /, false);
             }
         } elseif ($value instanceof PdfName) {
-            $this->_put('/' . $value->value . ' ', false);
+            $this->_put(/ . $value->value . /, false);
         } elseif ($value instanceof PdfString) {
-            $this->_put('(' . $value->value . ')', false);
+            $this->_put(/ . $value->value . /, false);
         } elseif ($value instanceof PdfHexString) {
-            $this->_put('<' . $value->value . '>', false);
+            $this->_put(/ . $value->value . /, false);
         } elseif ($value instanceof PdfBoolean) {
             $this->_put($value->value ? 'true ' : 'false ', false);
         } elseif ($value instanceof PdfArray) {
-            $this->_put('[', false);
+            $this->_put(/, false);
             foreach ($value->value as $entry) {
                 $this->writePdfType($entry);
             }
-            $this->_put(']');
+            $this->_put(/);
         } elseif ($value instanceof PdfDictionary) {
             $this->_put('<<', false);
             foreach ($value->value as $name => $entry) {
-                $this->_put('/' . $name . ' ', false);
+                $this->_put(/ . $name . /, false);
                 $this->writePdfType($entry);
             }
             $this->_put('>>');

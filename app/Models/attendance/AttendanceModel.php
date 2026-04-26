@@ -14,10 +14,10 @@ class AttendanceModel extends Model
 	//Get Locations
 	public function getLocations2($myRole)
 	{		
-			$str='1';
+			$str=/;
 			if($myRole==900)
 			{
-				$str.=" AND Id IN ('3', '4', '5', '10', '11')";
+				$str.=" AND Id IN (/, /, /, '10', '11')";
 			}
 			$query = $this->db->query("SELECT * From locations WHERE $str");
 			$res = $query->getResult(); 
@@ -27,7 +27,7 @@ class AttendanceModel extends Model
 	//Get Locations
 	public function getLocations3()
 	{		
-			$query = $this->db->query("SELECT * From locations WHERE Id in ('5', '6', '11')");
+			$query = $this->db->query("SELECT * From locations WHERE Id in (/, /, '11')");
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
 			return $res;
@@ -113,10 +113,10 @@ class AttendanceModel extends Model
 	//get employees2
 	public function getEmployees2($myRole)
 	{
-			$str='1';
+			$str=/;
 			if($myRole==900)
 			{
-				$str.=" AND location IN ('3', '4', '5', '10', '11')";
+				$str.=" AND location IN (/, /, /, '10', '11')";
 			}
 			$query = $this->db->query("SELECT * FROM employees WHERE $str");
 			$res = $query->getResult(); 
@@ -142,7 +142,7 @@ class AttendanceModel extends Model
 	//Get My locations
 	public function getSpeceficLocation($location, $uname)
 	{		
-			$str='1';
+			$str=/;
 			if($location!=20)
 			{
 				if($uname=='JB')
@@ -163,7 +163,7 @@ class AttendanceModel extends Model
 	//get employees by locations
 	public function getEmpBylocation($location)
 	{
-			$str='1';
+			$str=/;
 			if($location!=20)
 			{
 				$str.=" AND location=$location";
@@ -192,7 +192,7 @@ class AttendanceModel extends Model
 	//Search Attendance
 	public function searchAttendance($data)
 	{
-			$str='1';
+			$str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -283,7 +283,7 @@ class AttendanceModel extends Model
 	public function searchEmp($data)
 	{	
 			//echo "<pre />"; print_r($data); exit;
-			$str='1';
+			$str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -348,7 +348,7 @@ class AttendanceModel extends Model
 	//get employees of 3 shops
 	public function getEmpof3shops()
 	{ 
-			$query = $this->db->query("SELECT * FROM employees WHERE location IN ('3') AND active=1");
+			$query = $this->db->query("SELECT * FROM employees WHERE location IN (/) AND active=1");
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
 			return $res;
@@ -358,7 +358,7 @@ class AttendanceModel extends Model
 	//Get locations of 3 shops
 	public function getLocation3shops()
 	{				
-			$query = $this->db->query("SELECT * From locations WHERE Id in ('3', '4', '5', '10')");
+			$query = $this->db->query("SELECT * From locations WHERE Id in (/, /, /, '10')");
 			$res = $query->getResult(); 
 			//echo "<pre />"; print_r($res); exit;
 			return $res;
@@ -394,7 +394,7 @@ class AttendanceModel extends Model
 	//Search Attendance with tolerance
 	public function searchAttendanceTol($data)
 	{
-			$str='1';
+			$str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -454,7 +454,7 @@ class AttendanceModel extends Model
 	//bring the customers
 	public function bringCustomers($data)
 	{
-			$str='1';
+			$str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -483,7 +483,7 @@ class AttendanceModel extends Model
 	//bring the customers for excel
 	public function bringCustomers2($data)
 	{
-			$str='1';
+			$str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 

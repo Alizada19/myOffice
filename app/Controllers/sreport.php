@@ -60,29 +60,29 @@ class Sreport extends BaseController
 			
 			//Get sales report day by day
 			//1. ESI
-			$resultEsi = $this->DailyModel->dailySales($sdate, $edate, '3');
+			$resultEsi = $this->DailyModel->dailySales($sdate, $edate, /);
 			//2. ESW
-			$resultEsw = $this->DailyModel->dailySales($sdate, $edate, '4');
+			$resultEsw = $this->DailyModel->dailySales($sdate, $edate, /);
 			//3. Johoni-q
-			$resultJohoniq = $this->DailyModel->dailySales($sdate, $edate, '5');
+			$resultJohoniq = $this->DailyModel->dailySales($sdate, $edate, /);
 			//4. E66a
-			$resultE66a = $this->DailyModel->dailySales($sdate, $edate, '6');
+			$resultE66a = $this->DailyModel->dailySales($sdate, $edate, /);
 			//5. GLC
-			$resultGlc = $this->DailyModel->dailySales($sdate, $edate, '2');
+			$resultGlc = $this->DailyModel->dailySales($sdate, $edate, /);
 			//All shops
 			$data['allshops'] = $this->DailyModel->allshops($data);
 			//All Eden shops by given date ranges
 			$data['eden'] = $this->DailyModel->eden($data);
 			//sum of esi shop
-			$data['sesi'] = $this->DailyModel->sumofgivenshops($sdate, $edate, '3'); //echo "<pre />"; print_r($glcsum); exit;
+			$data['sesi'] = $this->DailyModel->sumofgivenshops($sdate, $edate, /); //echo "<pre />"; print_r($glcsum); exit;
 			//sum of esw shop
-			$data['sesw'] = $this->DailyModel->sumofgivenshops($sdate, $edate, '4'); //echo "<pre />"; print_r($glcsum); exit;
+			$data['sesw'] = $this->DailyModel->sumofgivenshops($sdate, $edate, /); //echo "<pre />"; print_r($glcsum); exit;
 			//sum of johoni-q shop
-			$data['sjohoniq'] = $this->DailyModel->sumofgivenshops($sdate, $edate, '5'); //echo "<pre />"; print_r($glcsum); exit;
+			$data['sjohoniq'] = $this->DailyModel->sumofgivenshops($sdate, $edate, /); //echo "<pre />"; print_r($glcsum); exit;
 			//sum of se66a shop
-			$data['se66a'] = $this->DailyModel->sumofgivenshops($sdate, $edate, '6'); //echo "<pre />"; print_r($glcsum); exit;
+			$data['se66a'] = $this->DailyModel->sumofgivenshops($sdate, $edate, /); //echo "<pre />"; print_r($glcsum); exit;
 			//sum of glc shop
-			$data['glcsum'] = $this->DailyModel->sumofgivenshops($sdate, $edate, '2'); //echo "<pre />"; print_r($glcsum); exit;
+			$data['glcsum'] = $this->DailyModel->sumofgivenshops($sdate, $edate, /); //echo "<pre />"; print_r($glcsum); exit;
 			$data['resultEsi'] = $resultEsi;
 			$data['resultEsw'] = $resultEsw;
 			$data['resultJohoniq'] = $resultJohoniq;
@@ -95,26 +95,26 @@ class Sreport extends BaseController
 		{
 			//Get sales report day by day
 			//1. ESI
-			$resultEsi = $this->DailyModel->expensesType($sdate, $edate, '3'); //echo "<pre />"; print_r($resultEsi); exit;
+			$resultEsi = $this->DailyModel->expensesType($sdate, $edate, /); //echo "<pre />"; print_r($resultEsi); exit;
 			//sum of esi shop
-			$data['sesi'] = $this->DailyModel->sumofgivenshops($sdate, $edate, '3');
+			$data['sesi'] = $this->DailyModel->sumofgivenshops($sdate, $edate, /);
 			//2. ESW
-			$data['resultEsw'] = $this->DailyModel->expensesType($sdate, $edate, '4'); //echo "<pre />"; print_r($resultEsi); exit;
+			$data['resultEsw'] = $this->DailyModel->expensesType($sdate, $edate, /); //echo "<pre />"; print_r($resultEsi); exit;
 			//sum of esw shop
-			$data['sesw'] = $this->DailyModel->sumofgivenshops($sdate, $edate, '4');
+			$data['sesw'] = $this->DailyModel->sumofgivenshops($sdate, $edate, /);
 			//3. Johoni-q
-			$data['johoniq'] = $this->DailyModel->expensesType($sdate, $edate, '5'); //echo "<pre />"; print_r($resultEsi); exit;
+			$data['johoniq'] = $this->DailyModel->expensesType($sdate, $edate, /); //echo "<pre />"; print_r($resultEsi); exit;
 			//sum of JOHONIQ shop
-			$data['sjohoni'] = $this->DailyModel->sumofgivenshops($sdate, $edate, '5');
+			$data['sjohoni'] = $this->DailyModel->sumofgivenshops($sdate, $edate, /);
 			//4. 66A
-			$data['r66a'] = $this->DailyModel->expensesType($sdate, $edate, '6'); //echo "<pre />"; print_r($resultEsi); exit;
+			$data['r66a'] = $this->DailyModel->expensesType($sdate, $edate, /); //echo "<pre />"; print_r($resultEsi); exit;
 			//sum of 66A shop
-			$data['s66a'] = $this->DailyModel->sumofgivenshops($sdate, $edate, '6');
+			$data['s66a'] = $this->DailyModel->sumofgivenshops($sdate, $edate, /);
 			
 			//5. glc
-			$data['glc'] = $this->DailyModel->expensesType($sdate, $edate, '2'); //echo "<pre />"; print_r($resultEsi); exit;
+			$data['glc'] = $this->DailyModel->expensesType($sdate, $edate, /); //echo "<pre />"; print_r($resultEsi); exit;
 			//sum of glc shop
-			$data['sglc'] = $this->DailyModel->sumofgivenshops($sdate, $edate, '2');
+			$data['sglc'] = $this->DailyModel->sumofgivenshops($sdate, $edate, /);
 			
 			$data['resultEsi']=$resultEsi;
 			$data['sdate']=$sdate;

@@ -14,7 +14,7 @@ class ExcelModel extends Model
 	//Get Locations by user name and shop name
 	public function getLocations2($myRole, $shop)
 	{		
-			$str='1';
+			$str=/;
 			if($myRole!=1)
 			{
 				$str.=" AND Id=$shop";
@@ -36,7 +36,7 @@ class ExcelModel extends Model
 	//get employees by locations
 	public function getEmpBylocation($location)
 	{
-			$str='1';
+			$str=/;
 			if($location!=20)
 			{
 				$str.=" AND location=$location";
@@ -51,7 +51,7 @@ class ExcelModel extends Model
 	public function bringAttendance($data)
 	{
 			
-			$str='1';
+			$str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -157,7 +157,7 @@ class ExcelModel extends Model
 	public function search($data)
 	{	
 			//echo "<pre />"; print_r($data); exit;
-			$str='1';
+			$str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -176,7 +176,7 @@ class ExcelModel extends Model
 	public function searchCategory($data)
 	{	
 			//echo "<pre />"; print_r($data); exit;
-			$str='1';
+			$str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -195,7 +195,7 @@ class ExcelModel extends Model
 	public function searchSingle($data)
 	{	
 			//echo "<pre />"; print_r($data); exit;
-			$str='1';
+			$str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -214,7 +214,7 @@ class ExcelModel extends Model
 	public function totalSearch($data)
 	{	
 			//echo "<pre />"; print_r($data); exit;
-			$str='1';
+			$str=/;
 			if($data['sdate']!='' AND  $data['edate']!='')
 			{
 				$sdate=$data['sdate']; 
@@ -279,7 +279,7 @@ class ExcelModel extends Model
 	public function customerRecords($shop, $myRole)
 	{	
 			$cdate = date('Y-m-d');
-			$str='1';
+			$str=/;
 			if($myRole!=1)
 			{
 				$str.=" AND Id=$shop";
